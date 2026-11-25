@@ -452,11 +452,12 @@ a.badge:hover{box-shadow:0 14px 34px -10px #5E3FA366}
 
 /* градиенты без полос по краям: фон от внешнего края рамки */
 .btn,button,a,.num,.ol,.qside,.inst{background-origin:border-box!important}
-/* цикл: календарь растягивается на свободную высоту, отступы сверху и снизу ровные */
-.as[data-s=cycle] .acard:has(#cal){flex:1 1 auto;min-height:0;display:flex;flex-direction:column}
-.as[data-s=cycle] .cal{flex:1;grid-template-rows:auto;grid-auto-rows:minmax(0,1fr);align-items:center;min-height:0}
+/* цикл: календарь занимает ровно свободную высоту (основа 0, а не размер содержимого), кружки дней считаются от высоты сетки – без лишней прокрутки; на маленьком экране карточка не меньше 280px и раздел прокручивается. !important – чтобы lockSizes не закрепил высоту календаря и он не выталкивал карточку снизу */
+.as[data-s=cycle] .acard:has(#cal){flex:1 1 0;min-height:280px!important;display:flex;flex-direction:column}
+.as[data-s=cycle] .acard.mini{flex:none}
+.as[data-s=cycle] .cal{flex:1 1 0;min-height:0!important;container-type:size;grid-template-rows:auto;grid-auto-rows:minmax(0,1fr);align-items:center}
 .as[data-s=cycle] .cal span{align-self:end}
-.as[data-s=cycle] .cal button{aspect-ratio:1;height:min(100%,40px);width:auto;justify-self:center;min-height:22px}
+.as[data-s=cycle] .cal button{width:min(100%,40px,calc((100cqh - 40px)/6 - 2px));height:auto;aspect-ratio:1;justify-self:center;min-height:0}
 .as[data-s=cycle] .legend{margin-top:auto;padding-top:6px}
 .as[data-s=cycle]{overflow-y:auto}
 nav{align-items:center}nav a{display:inline-flex;align-items:center;justify-content:center;line-height:1.2}

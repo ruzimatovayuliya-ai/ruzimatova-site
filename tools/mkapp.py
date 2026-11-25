@@ -86,7 +86,8 @@ html,body{overscroll-behavior:none}
  .rd .rdbar{padding:16px 32px 12px}
  .rd .rdc{zoom:1.2;padding-top:10px}
  .as[data-s=cycle] .acard:has(#cal){flex:none!important}
- .as[data-s=cycle] .cal{grid-auto-rows:auto!important}
+ .as[data-s=cycle] .acard:has(#cal){min-height:0!important}
+ .as[data-s=cycle] .cal{grid-auto-rows:auto!important;container-type:normal!important;flex:none!important}
  .as[data-s=cycle] .cal button{height:auto!important;width:min(100%,40px)!important}
  .sheet .shc{max-width:520px;margin:0 auto;zoom:1.15}
  #inst{display:none!important}
