@@ -1,6 +1,7 @@
 <!doctype html>
 <html lang="ru"><head>
 <meta charset="utf-8">
+<meta name="facebook-domain-verification" content="dsbhjxt7arvsp7eoscii6ux2355aro" />
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
 <title>Юлия Иномовна – гинеколог-хирург, Алматы</title>
 <meta name="description" content="Недержание, опущение, интимная эстетика. Анонимный тест, бесплатный тренажёр мышц тазового дна и запись к врачу в WhatsApp. Алматы.">
@@ -1065,7 +1066,7 @@ let lang='ru';
 /* статистика для кабинета врача: только общие счётчики – без имени, телефона и IP. Случайный номер устройства нужен, чтобы считать уникальных посетителей */
 const EVP=location.pathname.indexOf('/app')===0?'app':'site';
 let EVID='';try{EVID=localStorage.getItem('ev_id')||'';if(!EVID){EVID=Math.random().toString(36).slice(2,12);localStorage.setItem('ev_id',EVID)}}catch(e){}
-function ev(t,x){if(window.TEAM)return;try{if(t!=='view'&&t!=='time'&&window.posthog&&posthog.capture)posthog.capture(t,{x:String(x||'')})}catch(e){}
+function ev(t,x){if(window.TEAM)return;try{if(window.fbq){if(t==='test')fbq('track','Lead',{content_name:String(x||'')});else if(t==='wa')fbq('track','Contact');else if(t==='ex')fbq('trackCustom','Exercise',{content_name:String(x||'')})}}catch(e){}try{if(t!=='view'&&t!=='time'&&window.posthog&&posthog.capture)posthog.capture(t,{x:String(x||'')})}catch(e){}
   try{const b=JSON.stringify({t,p:EVP,v:EVID,x:String(x||''),sa:(window.matchMedia&&matchMedia('(display-mode: standalone)').matches)||navigator.standalone?1:0});
   if(navigator.sendBeacon&&navigator.sendBeacon('/api/ev',new Blob([b],{type:'application/json'})))return;fetch('/api/ev',{method:'POST',body:b,keepalive:true,headers:{'Content-Type':'application/json'}}).catch(()=>{})}catch(e){}}
 let evT=0,evS=Date.now();
@@ -1091,6 +1092,9 @@ function typo(root){
   let n;while((n=w.nextNode())){const v=n.nodeValue.replace(SHORT,'$1 ').replace(/ ([–—]) /g,' $1 ').replace(/(\d) (?=\S)/g,'$1 ').replace(/ (\S{1,7})$/,' $1');/* цифра не отрывается от слова, короткое последнее слово не уходит на строку одно */if(v!==n.nodeValue)n.nodeValue=v}
 }
 
+/* Meta Pixel для рекламы: просмотры, тест, WhatsApp, упражнения. Без имени и телефона; команда врача (TEAM) не считается */
+if(!window.TEAM){!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
+ try{fbq('init','1788822965512978');fbq('track','PageView');if(EVP==='app')fbq('trackCustom','AppOpen')}catch(e){}}
 /* язык */
 function setLang(l){
   lang=l;document.documentElement.lang=l==='kz'?'kk':'ru';
