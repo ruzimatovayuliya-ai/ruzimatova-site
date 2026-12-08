@@ -1752,9 +1752,9 @@ if(document.getElementById('ptr'))['go','drawArts','drawVids','drawAns','openArt
 .khb .r{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:3px 10px;font-size:12.5px;color:var(--a-ink)}
 .khb .r b{color:var(--a-acc);font-size:12.5px}.khb .r i{grid-column:1/-1;display:block;height:7px;border-radius:99px;background:#ffffff12;overflow:hidden}
 .khb .r i::after{content:"";display:block;height:100%;width:var(--w);border-radius:99px;background:linear-gradient(90deg,#9B7BE0,#F2A6C9)}
-.kdon{display:grid;grid-template-columns:104px minmax(0,1fr);gap:14px;align-items:center}
-.kdon .d{width:104px;height:104px;border-radius:50%;display:grid;place-items:center;position:relative}
-.kdon .d::before{content:"";position:absolute;inset:16px;border-radius:50%;background:var(--a-bg)}
+.kdon{display:flex;gap:14px;align-items:center;width:100%}
+.kdon .d{flex:0 0 104px;width:104px;height:104px;max-width:104px;max-height:104px;position:relative;display:flex;align-items:center;justify-content:center}.kdon .d svg{position:absolute;left:0;top:0;width:104px;height:104px;display:block}
+.kdon ul{flex:1 1 auto;min-width:0}
 .kdon .d span{position:relative;text-align:center;font-size:10.5px;color:var(--a-mut);line-height:1.2}.kdon .d span b{display:block;font-size:20px;color:var(--a-ink)}
 .kdon ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px;font-size:12.5px;color:var(--a-ink)}
 .kdon li{display:grid;grid-template-columns:10px minmax(0,1fr) auto;gap:8px;align-items:center}.kdon li i{width:10px;height:10px;border-radius:3px}.kdon li b{color:var(--a-mut);font-weight:600}
@@ -1778,7 +1778,6 @@ if(document.getElementById('ptr'))['go','drawArts','drawVids','drawAns','openArt
 .krow.k4{grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
 .kkpi{padding:9px 8px;border-radius:14px;min-width:0}.kkpi b{font-size:18px;white-space:nowrap}.kkpi span{display:block;font-size:10.5px;line-height:1.25;color:var(--a-mut)}
 .kdash .kg{flex:1 1 0;min-height:150px}
-.kdash .krow.kgr{flex:1 1 auto;min-height:0}
 .kbig{flex-wrap:wrap}.kbig b{font-size:32px}
 .kbars.kgrow{flex:1 1 0;min-height:60px;height:auto;container-type:size}.kbars.kgrow>div{height:100cqh}
 .klg{flex-wrap:wrap;gap:4px 12px}.klg .r{margin-left:auto}
@@ -1787,11 +1786,16 @@ if(document.getElementById('ptr'))['go','drawArts','drawVids','drawAns','openArt
 .ksplit .bar{display:flex;gap:3px;height:12px;border-radius:99px;overflow:hidden}.ksplit .bar i{min-width:4px}
 .ksplit .lg{display:flex;flex-wrap:wrap;gap:4px 14px;margin-top:8px;font-size:12px;color:var(--a-ink)}.ksplit .lg i{display:inline-block;width:9px;height:9px;border-radius:3px;margin-right:5px}.ksplit .lg b{color:var(--a-mut);font-weight:600}
 /* второстепенные блоки – только когда есть место */
-.kdash .kf,.kdash .krow.kgr{flex:1 1 auto;min-height:0}
-.kdash .kf>.khb,.kdash .krow.kgr .khb{flex:1 1 auto;justify-content:space-between;max-height:calc(var(--n,5)*50px)}
-.kdash .kf>.kfun{flex:1 1 auto;max-height:270px}.kdash .kf>.kfun .s{flex:1 1 auto;max-height:48px;align-items:center}
+/* блоки никогда не ужимаются меньше своего содержимого (иначе на iPhone наезжают друг на друга); растёт только график */
+.kdash>*{min-height:auto!important;flex-shrink:0!important}.kdash>.kg{flex-shrink:1!important;min-height:150px!important}
+.kdash .kf,.kdash .krow.kgr{flex:1 0 auto}
+.kdash .kf>.khb,.kdash .krow.kgr .khb{gap:11px}
+.kdash .kf>.kfun .s{min-height:34px;align-items:center}
+/* на невысоких экранах списки короче, чтобы всё помещалось без прокрутки */
+@media (max-height:900px){.kdash .krow.kgr .khb .r:nth-child(n+5){display:none}}
+@media (max-height:760px){.kdash .krow.kgr .khb .r:nth-child(n+4){display:none}.kdash .kf>.kfun .s{min-height:28px}.kring{gap:0}.kring .rg{width:42px;height:42px}.kring .rg .kic svg{width:15px;height:15px}.kring b{font-size:13px;margin:0;line-height:1.2}.kring>span{font-size:10.5px;line-height:1.2}.kdash .acard{padding:9px 11px;gap:6px}.kdash .kf>.khb,.kdash .krow.kgr .khb{gap:6px}.kdash .kdon .d,.kdash .kdon .d svg{flex-basis:72px;width:72px;height:72px;max-width:72px;max-height:72px}.kdash .kdon .d span b{font-size:16px}.kdash .kdon ul{gap:3px}.kdash .kdon li:nth-child(n+4){display:none}.kdash{gap:6px}}
 .kdash .kf .khb .r,.kdash .krow.kgr .khb .r{font-size:13px}.kdash .kf .khb .r i,.kdash .krow.kgr .khb .r i{height:8px}
-@media (max-height:780px){.kdash .kopt{display:none}}
+@media (max-height:860px){.kdash .kopt{display:none}}
 /* иконки */
 .kic{display:inline-flex!important;width:22px;height:22px;border-radius:50%;background:#ffffff1a;align-items:center!important;justify-content:center!important;gap:0!important;flex:none;padding:0;line-height:0}.kic svg{display:block;flex:none}
 .kic svg{width:13px;height:13px}.kic svg .f{fill:url(#mg);opacity:1}.kic svg .d{fill:#3E2F5C;opacity:.45}.kic.m svg{width:14px;height:14px}
@@ -1820,7 +1824,7 @@ if(document.getElementById('ptr'))['go','drawArts','drawVids','drawAns','openArt
 @keyframes kring{from{stroke-dashoffset:94.25}}
 @media (max-height:700px){.kkpi .kic{display:none!important}}
 @media (prefers-reduced-motion:reduce){.kin *{animation:none!important}}
-@media (max-height:600px){.kdash .krow.k3{display:none}.kdash{gap:6px}.kdash .acard{padding:8px 10px;gap:5px}.kdash .kfun .s{padding:4px 10px}.kdash .kdon{grid-template-columns:84px minmax(0,1fr)}.kdash .kdon .d{width:84px;height:84px}.kdash .kdon .d::before{inset:13px}.kdash .khb{gap:4px}.kdash .kg{min-height:110px}.kkpi b{font-size:16px}}
+@media (max-height:600px){.kdash .krow.k3{display:none}.kdash{gap:6px}.kdash .acard{padding:8px 10px;gap:5px}.kdash .kfun .s{padding:4px 10px}.kdash .kdon .d,.kdash .kdon .d svg{flex-basis:84px;width:84px;height:84px}.kdash .khb{gap:4px}.kdash .kg{min-height:110px}.kkpi b{font-size:16px}}
 /* период – лёгкие чипы, не путать с вкладками */
 #ks-per{background:none;padding:0;gap:6px}#ks-per button{padding:6px 2px;border-radius:99px;box-shadow:inset 0 0 0 1.5px var(--a-soft)}#ks-per button.on{background:color-mix(in srgb,var(--a-acc) 22%,transparent);color:var(--a-ink);box-shadow:inset 0 0 0 1.5px var(--a-acc)}
 </style>
@@ -1888,9 +1892,10 @@ const empty='<p class="ksoon">Пока нет данных</p>';
 /* горизонтальные полосы */
 const hb=(o,f,n)=>{const t=ents(o,n);if(!t.length)return empty;const m=t[0][1];return '<div class="khb">'+t.map(([k,v])=>'<div class="r"><span>'+esc(f?f(k):nm(k))+'</span><b>'+v+'</b><i style="--w:'+Math.max(3,Math.round(v/m*100))+'%"></i></div>').join('')+'</div>'};
 /* кольцо с долями */
-const don=(o,lbl,f)=>{let t=ents(o,6);const all=sum(o);if(!all)return empty;const rest=all-t.reduce((a,x)=>a+x[1],0);if(rest>0)t.push(['__','другое',rest].slice(0,1).concat([rest]));
-  let acc=0;const g=t.map(([k,v],i)=>{const a0=acc/all*360;acc+=v;return COL[i%COL.length]+' '+a0+'deg '+(acc/all*360)+'deg'}).join(',');
-  return '<div class="kdon"><div class="d" style="background:conic-gradient('+g+')"><span><b>'+all+'</b>'+lbl+'</span></div><ul>'+t.map(([k,v],i)=>'<li><i style="background:'+COL[i%COL.length]+'"></i><span>'+esc(k==='__'?'другое':(f?f(k):nm(k)))+'</span><b>'+Math.round(v/all*100)+'%</b></li>').join('')+'</ul></div>'};
+const don=(o,lbl,f)=>{let t=ents(o,3);const all=sum(o);if(!all)return empty;const rest=all-t.reduce((a,x)=>a+x[1],0);if(rest>0)t.push(['__',rest]);
+  /* пончик – SVG с жёстким размером (CSS conic-gradient в Safari раздувало) */
+  let acc=0;const seg=t.map(([k,v],i)=>{const len=v/all*100,o=-acc;acc+=len;return '<circle cx="21" cy="21" r="15.915" stroke="'+COL[i%COL.length]+'" stroke-dasharray="'+Math.max(0,len-.6).toFixed(2)+' '+(100-Math.max(0,len-.6)).toFixed(2)+'" stroke-dashoffset="'+o.toFixed(2)+'"/>'}).join('');
+  return '<div class="kdon"><div class="d"><svg width="104" height="104" viewBox="0 0 42 42" aria-hidden="true"><g transform="rotate(-90 21 21)" fill="none" stroke-width="5.4">'+seg+'</g></svg><span><b>'+all+'</b>'+lbl+'</span></div><ul>'+t.map(([k,v],i)=>'<li><i style="background:'+COL[i%COL.length]+'"></i><span>'+esc(k==='__'?'другое':(f?f(k):nm(k)))+'</span><b>'+Math.round(v/all*100)+'%</b></li>').join('')+'</ul></div>'};
 /* столбики с подсказкой по нажатию */
 function tapBars(el,tipEl,tips){el.querySelectorAll('.kbars>div').forEach((d,i)=>d.onclick=()=>{el.querySelectorAll('.kbars>div').forEach(x=>x.classList.toggle('sel',x===d));tipEl.textContent=tips[i]})}
 const sw=(id,opts,cur)=>'<div class="kseg ksw" style="grid-template-columns:repeat('+opts.length+',auto)" data-sw="'+id+'">'+opts.map(([k,n])=>'<button data-k="'+k+'" class="'+(k===cur?'on':'')+'">'+n+'</button>').join('')+'</div>';
@@ -1938,7 +1943,9 @@ function anim(box){box.classList.remove('kin');void box.offsetWidth;box.classLis
   box.querySelectorAll('.kkpi b,.kbig b').forEach(b=>{const m=b.textContent.match(/^(\d+)(.*)$/);if(!m||+m[1]<2)return;const n=+m[1],tail=m[2],t0=performance.now();
     const st=t=>{const k=Math.min(1,(t-t0)/700),e=1-Math.pow(1-k,3);b.textContent=Math.round(n*e)+tail;if(k<1)requestAnimationFrame(st)};requestAnimationFrame(st)})}
 /* дашборд без прокрутки: несколько блоков разного размера; график тянется по свободной высоте (с потолком), второстепенные блоки прячутся на низких экранах */
-const CITY={Almaty:'Алматы',Astana:'Астана','Nur-Sultan':'Астана',Shymkent:'Шымкент',Karaganda:'Караганда',Aktobe:'Актобе',Taraz:'Тараз',Pavlodar:'Павлодар','Ust-Kamenogorsk':'Усть-Каменогорск',Semey:'Семей',Atyrau:'Атырау',Kostanay:'Костанай',Kyzylorda:'Кызылорда',Uralsk:'Уральск',Oral:'Уральск',Petropavl:'Петропавловск',Aktau:'Актау',Temirtau:'Темиртау',Turkestan:'Туркестан',Taldykorgan:'Талдыкорган',Ekibastuz:'Экибастуз',Kaskelen:'Каскелен',Talgar:'Талгар',Konaev:'Конаев',Moscow:'Москва','Saint Petersburg':'Санкт-Петербург',Tashkent:'Ташкент',Bishkek:'Бишкек',Novosibirsk:'Новосибирск',Omsk:'Омск'};
+const CITY={Almaty:'Алматы',Astana:'Астана','Nur-Sultan':'Астана',Shymkent:'Шымкент',Karaganda:'Караганда',Aktobe:'Актобе',Taraz:'Тараз',Pavlodar:'Павлодар','Ust-Kamenogorsk':'Усть-Каменогорск',Semey:'Семей',Atyrau:'Атырау',Kostanay:'Костанай',Kyzylorda:'Кызылорда',Uralsk:'Уральск',Oral:'Уральск',Petropavl:'Петропавловск',Aktau:'Актау',Temirtau:'Темиртау',Turkestan:'Туркестан',Taldykorgan:'Талдыкорган',Ekibastuz:'Экибастуз',Kaskelen:'Каскелен',Talgar:'Талгар',Konaev:'Конаев',Moscow:'Москва','Saint Petersburg':'Санкт-Петербург',Tashkent:'Ташкент',Bishkek:'Бишкек',Novosibirsk:'Новосибирск',Omsk:'Омск','San Jose':'Сан-Хосе','Santa Clara':'Санта-Клара',Ashburn:'Ашберн',Frankfurt:'Франкфурт','Frankfurt am Main':'Франкфурт',Amsterdam:'Амстердам',London:'Лондон',Paris:'Париж',Istanbul:'Стамбул',Dubai:'Дубай',Samarkand:'Самарканд',Kyiv:'Киев',Minsk:'Минск',Hanoi:'Ханой','Ho Chi Minh City':'Хошимин',Seoul:'Сеул',Singapore:'Сингапур','Council Bluffs':'Каунсил-Блафс',Boardman:'Бордман',Dallas:'Даллас','New York':'Нью-Йорк','Los Angeles':'Лос-Анджелес',Chicago:'Чикаго',Seattle:'Сиэтл',Kokshetau:'Кокшетау',Zhezkazgan:'Жезказган'};
+const CN=(()=>{try{return new Intl.DisplayNames(['ru'],{type:'region'})}catch(e){return null}})();
+const country=k=>{if(NM[k])return NM[k];try{return CN&&/^[A-Z]{2}$/.test(k)?CN.of(k):k}catch(e){return k}};
 const city=c=>{const n=c.replace(/^[A-Z]{2} /,'');return CITY[n]||n};
 const SRCN={ig:'instagram',insta:'instagram',instagram_stories:'instagram',instagram_reels:'instagram',fb:'facebook',an:'facebook',msg:'facebook',messenger:'facebook',th:'threads',wa:'whatsapp',tg:'telegram',gads:'google',adwords:'google'};
 const normSrc=o=>{const r={};for(const[k,v]of Object.entries(o||{})){const n=SRCN[k]||(k.startsWith('instagram')?'instagram':k.startsWith('facebook')?'facebook':k);r[n]=(r[n]||0)+v}return r};
@@ -1972,7 +1979,7 @@ function render(){per();if(sv==='q')return qview();const box=$('ks-body');const 
      +kc('Путь пациентки','<div class="kfun">'+[['Зашли',f0,'user'],['Открыли «Тонус»',r.uniq.app||0,'app'],['Прошли тест',tests,'test'],['Установили на экран',r.uniq.pwa||0,'phone'],['Написали в WhatsApp',wa,'wa']].map(([t,v,ic],i)=>'<div class="s" style="--w:'+fr(v)+'%;--i:'+i+'"><span>'+ki(ic)+t+'</span><span><b>'+v+'</b><em>'+pc(v)+'</em></span></div>').join('')+'</div>',r.per.length>1?'':'kf');
     box.innerHTML='<div class="kdash">'+h+'</div>';if($('ko-b'))tapBars($('ko-b').parentElement,$('ko-tip'),r.per.map(x=>dd(x)+': сайт '+x.us+', «Тонус» '+x.ua));anim(box);return}
   if(sv==='a'){h=kc('Откуда пришли',don(normSrc(S.src),'заходов'))
-     +row(kc('Страны',top(S.g,5))+kc('Города',top(S.c,5,city)),'kgr')
+     +row(kc('Страны',top(S.g,5,country))+kc('Города',top(S.c,5,city)),'kgr')
      +kc('Устройства',rings(S.dv,null,k=>ki(k==='компьютер'?'laptop':k==='iPhone'?'iphone':k==='Android'?'android':'phone')))}
   if(sv==='b'){h=row(kp([[sum(S.ex),'подходов','sets'],[mins,'за заход','clock'],[sum(S.art),'статей','book'],[tests,'тестов','test']]),'k4')
      +row(kc('Разделы',top(S.sec,5,null,secIc))+kc('Упражнения',top(S.ex,5,null,exIc)),'kgr')
