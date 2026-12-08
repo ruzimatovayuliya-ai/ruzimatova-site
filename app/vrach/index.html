@@ -1983,7 +1983,7 @@ function render(){per();if(sv==='q')return qview();const box=$('ks-body');const 
      +kc('Устройства',rings(S.dv,null,k=>ki(k==='компьютер'?'laptop':k==='iPhone'?'iphone':k==='Android'?'android':'phone')))}
   if(sv==='b'){h=row(kp([[sum(S.ex),'подходов','sets'],[mins,'за заход','clock'],[sum(S.art),'статей','book'],[tests,'тестов','test']]),'k4')
      +row(kc('Разделы',top(S.sec,5,null,secIc))+kc('Упражнения',top(S.ex,5,null,exIc)),'kgr')
-     +kc('Результат теста',rings(S.test),'kopt')}
+     +kc('Результат теста',rings(S.test))}
   box.innerHTML='<div class="kdash">'+h+'</div>';anim(box)}
 async function visits(){R=null;render();
   const r=await fetch('/api/stats',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(pf?{key,from:pf,to:pt}:{key,days:vd})}).then(r=>r.json()).catch(()=>null);
