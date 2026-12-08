@@ -1743,6 +1743,34 @@ if(document.getElementById('ptr'))['go','drawArts','drawVids','drawAns','openArt
 .kdash .kf>.kfun{flex:1 1 auto;max-height:270px}.kdash .kf>.kfun .s{flex:1 1 auto;max-height:48px;align-items:center}
 .kdash .kf .khb .r,.kdash .krow.kgr .khb .r{font-size:13px}.kdash .kf .khb .r i,.kdash .krow.kgr .khb .r i{height:8px}
 @media (max-height:780px){.kdash .kopt{display:none}}
+/* иконки */
+.kic{display:inline-flex;width:22px;height:22px;border-radius:50%;background:#ffffff1a;align-items:center;justify-content:center;flex:none}
+.kic svg{width:13px;height:13px}.kic svg .f{fill:url(#mg);opacity:1}.kic svg .d{fill:#3E2F5C;opacity:.45}.kic.m svg{width:14px;height:14px}
+.kkpi .kic{margin-bottom:5px;width:24px;height:24px}.kkpi .kic svg{width:14px;height:14px}
+.kdash .khb .r span,.kfun .s>span:first-child{display:flex;align-items:center;gap:7px;min-width:0}
+.kfun .s .kic{width:20px;height:20px;background:#ffffff14}
+/* кольца */
+.krings{display:flex;justify-content:space-around;gap:6px}
+.kring{display:flex;flex-direction:column;align-items:center;gap:2px;min-width:0;text-align:center}
+.kring .rg{position:relative;width:58px;height:58px;display:grid;place-items:center}
+.kring svg{position:absolute;inset:0;width:100%;height:100%;transform:rotate(-90deg)}
+.kring circle{fill:none;stroke-width:3.6}.kring .bg{stroke:#ffffff14}.kring .fg{stroke:url(#mg);stroke-linecap:round;stroke-dasharray:94.25;stroke-dashoffset:var(--o)}
+.kring .rg .kic{position:relative;background:none;width:26px;height:26px}.kring .rg .kic svg{width:18px;height:18px}
+.kring b{font-size:15px;color:var(--a-ink);margin-top:2px}.kring>span{font-size:11px;color:var(--a-mut)}
+/* анимация появления */
+.kin .acard{animation:kfade .45s ease both}.kin .acard:nth-child(2){animation-delay:.06s}.kin .acard:nth-child(3){animation-delay:.12s}.kin .krow .acard:nth-child(2){animation-delay:.1s}
+@keyframes kfade{from{opacity:0;transform:translateY(8px)}}
+.kin .kbars i{transform-origin:bottom;animation:kup .7s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(var(--i,0)*18ms + .1s)}
+@keyframes kup{from{transform:scaleY(0)}}
+.kin .khb .r i::after,.kin .kfun .s::before{animation:kwid .9s cubic-bezier(.2,.8,.2,1) both;animation-delay:.15s}
+.kin .kfun .s::before{animation-delay:calc(var(--i,0)*90ms + .15s)}
+@keyframes kwid{from{width:0}}
+.kin .kdon .d{animation:kspin .9s cubic-bezier(.2,.8,.2,1) both}
+@keyframes kspin{from{transform:rotate(-120deg) scale(.7);opacity:0}}
+.kin .kring .fg{animation:kring 1.1s cubic-bezier(.2,.8,.2,1) both;animation-delay:.15s}
+@keyframes kring{from{stroke-dashoffset:94.25}}
+@media (max-height:700px){.kkpi .kic{display:none}}
+@media (prefers-reduced-motion:reduce){.kin *{animation:none!important}}
 @media (max-height:600px){.kdash .krow.k3{display:none}.kdash{gap:6px}.kdash .acard{padding:8px 10px;gap:5px}.kdash .kfun .s{padding:4px 10px}.kdash .kdon{grid-template-columns:84px minmax(0,1fr)}.kdash .kdon .d{width:84px;height:84px}.kdash .kdon .d::before{inset:13px}.kdash .khb{gap:4px}.kdash .kg{min-height:110px}.kkpi b{font-size:16px}}
 /* период – лёгкие чипы, не путать с вкладками */
 #ks-per{background:none;padding:0;gap:6px}#ks-per button{padding:6px 2px;border-radius:99px;box-shadow:inset 0 0 0 1.5px var(--a-soft)}#ks-per button.on{background:color-mix(in srgb,var(--a-acc) 22%,transparent);color:var(--a-ink);box-shadow:inset 0 0 0 1.5px var(--a-acc)}
@@ -1797,7 +1825,7 @@ function draw(){const nw=items.filter(x=>grp(x)==='new').length;$('k-dot').hidde
     on('.rp',()=>send('reply'));on('.sv',()=>send('save'));on('.hd',()=>send('hide'));
     on('.ap',()=>send('app',{on:!inApp(it)}));on('.st',()=>send('site',{on:!onSite(it)}));
     on('.dl',()=>{if(c.dataset.sure)send('delete');else{c.dataset.sure=1;c.querySelector('.dl').textContent='Точно удалить?'}})})}
-const kp=a=>a.map(([v,t])=>'<div class="kkpi"><b>'+v+'</b><span>'+t+'</span></div>').join('');
+const kp=a=>a.map(([v,t,ic])=>'<div class="kkpi">'+(ic?ki(ic):'')+'<b>'+v+'</b><span>'+t+'</span></div>').join('');
 const card=(h,b,sw)=>'<div class="acard">'+(h?'<div class="khd"><h4>'+h+'</h4>'+(sw||'')+'</div>':'')+b+'</div>';
 const NM={today:'Сегодня',train:'Тренировка',cycle:'Цикл',read:'Полезное',club:'Клуб',kegel:'Кегель',breath:'Дыхание',lift:'Лифт',quick:'Быстрые сжатия',long:'Долгое удержание',knack:'Перед кашлем',bridge:'Мостик',wall:'Присед у стены',ball:'Мяч между колен',core:'Глубокий пресс',heel:'Скольжение пяткой',relax:'Расслабление',bladder:'Режим туалета',
  '0':'Кегель: как найти мышцы','1':'После родов: что нормально','2':'Спорт и подтекание','3':'«На всякий случай»','4':'Приём «замок»','5':'Опущение',v1:'Почему подтекает, когда встаёте',v2:'Как понять, что мышцы ослабли',v3:'Что меняется после родов',
@@ -1832,6 +1860,32 @@ function per(){const P=[[1,'Сегодня'],[7,'7 дн'],[30,'30 дн'],[90,'90
   $('ks-sub').textContent=sv==='q'?'анонимные вопросы врачу':pf?(pf===pt?fd(pf):fd(pf)+' – '+fd(pt)):vd===1?'за сегодня':'за '+vd+' дней'}
 $('ks-go').onclick=()=>{const a=$('ks-from').value,b=$('ks-to').value||a;if(!a)return;pf=a<=b?a:b;pt=a<=b?b:a;cal=false;kst();visits()};
 function qstats(){if(sv==='q')render()}
+/* иконки в стиле приложения: залитые, градиент #mg + тёмная деталь */
+const KI={user:'<circle class="f" cx="12" cy="8" r="4.4"/><path class="f" d="M3.8 20.4c.6-4.3 4-6.9 8.2-6.9s7.6 2.6 8.2 6.9z"/><circle class="d" cx="12" cy="8" r="1.7"/>',
+ eye:'<path class="f" d="M12 5c5 0 8.6 3.8 10 7-1.4 3.2-5 7-10 7S3.4 15.2 2 12c1.4-3.2 5-7 10-7z"/><circle class="d" cx="12" cy="12" r="3.2"/>',
+ site:'<rect class="f" x="2.6" y="4" width="18.8" height="14" rx="2.6"/><path class="d" d="M2.6 8h18.8v1.6H2.6z"/><rect class="f" x="8" y="19" width="8" height="2" rx="1"/>',
+ app:'<path class="f" d="M12 2.6c4.6 3.3 7 7.4 7 11.4a7 7 0 0 1-14 0c0-4 2.4-8.1 7-11.4z"/><path class="d" d="M12 9.2c2 1.6 3 3.4 3 5.1a3 3 0 0 1-6 0c0-1.7 1-3.5 3-5.1z"/>',
+ phone:'<rect class="f" x="6" y="2.4" width="12" height="19.2" rx="3"/><rect class="d" x="10" y="17.6" width="4" height="1.7" rx=".85"/>',
+ laptop:'<rect class="f" x="4" y="4.5" width="16" height="11" rx="2"/><path class="f" d="M1.8 17h20.4a1 1 0 0 1-1 2.4H2.8a1 1 0 0 1-1-2.4z"/><rect class="d" x="6.2" y="6.7" width="11.6" height="6.6" rx="1"/>',
+ wa:'<path class="f" d="M12 2.8a9 9 0 0 0-7.8 13.6L3 21l4.7-1.2A9 9 0 1 0 12 2.8z"/><path class="d" d="M8.6 7.6c.4-.4 1.1-.4 1.3.1l.8 1.8c.1.3 0 .6-.2.8l-.6.6c.6 1.3 1.6 2.3 2.9 2.9l.6-.6c.2-.2.5-.3.8-.2l1.8.8c.5.2.5.9.1 1.3-1.2 1.2-3.2 1.3-5.2-.4-2-1.7-3.6-3.9-2.3-5.1z"/>',
+ clock:'<circle class="f" cx="12" cy="12" r="9.4"/><path class="d" d="M11.1 6.6h1.8v5l3.4 2-1 1.6-4.2-2.6z"/>',
+ book:'<path class="f" d="M3 5.2c3-.9 6-.6 8.2 1.2v14c-2.2-1.6-5.2-1.9-8.2-1.1z"/><path class="f" d="M21 5.2c-3-.9-6-.6-8.2 1.2v14c2.2-1.6 5.2-1.9 8.2-1.1z"/><path class="d" d="M11.2 6.4h1.6v14h-1.6z"/>',
+ test:'<rect class="f" x="4.4" y="3.6" width="15.2" height="17.8" rx="2.6"/><path class="d" d="M7.6 9.2l1.4 1.4 2.6-2.8 1 1-3.6 3.8-2.4-2.4zM13.6 9h3.4v1.6h-3.4zM7.6 15h9.4v1.6H7.6z"/>',
+ done:'<circle class="f" cx="12" cy="12" r="9.4"/><path class="d" d="M7.6 12.2l1.3-1.3 2.2 2.2 4.1-4.4 1.3 1.3-5.4 5.7z"/>',
+ wait:'<circle class="f" cx="12" cy="12" r="9.4"/><circle class="d" cx="8" cy="12" r="1.5"/><circle class="d" cx="12" cy="12" r="1.5"/><circle class="d" cx="16" cy="12" r="1.5"/>',
+ q:'<path class="f" d="M4 5.6A2.6 2.6 0 0 1 6.6 3h10.8A2.6 2.6 0 0 1 20 5.6v8.8a2.6 2.6 0 0 1-2.6 2.6H11l-4.6 3.8V17A2.4 2.4 0 0 1 4 14.6z"/><path class="d" d="M8 8.4h8v1.7H8zM8 11.6h5.4v1.7H8z"/>',
+ sets:'<path class="f" d="M12 22c-4.4 0-7.5-3-7.5-7.1 0-4 3.2-6.2 4-10.4 2.9 1.6 4 4.3 3.9 6.4 1.1-.7 1.9-1.8 2.2-3.3 2.3 1.8 4.9 4.6 4.9 7.5C19.5 19 16.4 22 12 22z"/><path class="d" d="M12 22c-2 0-3.4-1.3-3.4-3.2 0-1.8 1.4-2.8 2.3-4.6 1.3.9 1.6 2 1.6 2.9.6-.3 1-.8 1.2-1.5 1 .8 1.7 2 1.7 3.2 0 1.9-1.4 3.2-3.4 3.2z"/>'};
+const ki=k=>'<span class="kic"><svg viewBox="0 0 24 24" aria-hidden="true">'+(KI[k]||'')+'</svg></span>';
+/* разделы – иконки нижнего меню приложения, упражнения – иконки плиток тренировки */
+const secIc=k=>{const s=document.querySelector('.atabs:not(.ktabbar) [data-go="'+k+'"] svg');return s?'<span class="kic">'+s.outerHTML+'</span>':''};
+const exIc=k=>{try{return MICON[k]?'<span class="kic m">'+mic(k)+'</span>':''}catch(e){return ''}};
+/* кольцо-процент */
+const ring=(p,lbl,val,ic)=>{const C=94.25,o=Math.round(C*(1-Math.min(1,Math.max(0,p))));return '<div class="kring"><div class="rg"><svg viewBox="0 0 36 36"><circle cx="18" cy="18" r="15" class="bg"/><circle cx="18" cy="18" r="15" class="fg" style="--o:'+o+'"/></svg>'+(ic||'')+'</div><b data-n="'+Math.round(p*100)+'">'+Math.round(p*100)+'%</b><span>'+lbl+(val!==undefined?' · '+val:'')+'</span></div>'};
+const rings=(o,f,icf)=>{const t=ents(o,3),all=sum(o);if(!all)return empty;return '<div class="krings">'+t.map(([k,v])=>ring(v/all,esc(f?f(k):nm(k)),v,icf?icf(k):'')).join('')+'</div>'};
+/* числа набегают, столбики и полосы растут */
+function anim(box){box.classList.remove('kin');void box.offsetWidth;box.classList.add('kin');
+  box.querySelectorAll('.kkpi b,.kbig b').forEach(b=>{const m=b.textContent.match(/^(\d+)(.*)$/);if(!m||+m[1]<2)return;const n=+m[1],tail=m[2],t0=performance.now();
+    const st=t=>{const k=Math.min(1,(t-t0)/700),e=1-Math.pow(1-k,3);b.textContent=Math.round(n*e)+tail;if(k<1)requestAnimationFrame(st)};requestAnimationFrame(st)})}
 /* дашборд без прокрутки: несколько блоков разного размера; график тянется по свободной высоте (с потолком), второстепенные блоки прячутся на низких экранах */
 const CITY={Almaty:'Алматы',Astana:'Астана','Nur-Sultan':'Астана',Shymkent:'Шымкент',Karaganda:'Караганда',Aktobe:'Актобе',Taraz:'Тараз',Pavlodar:'Павлодар','Ust-Kamenogorsk':'Усть-Каменогорск',Semey:'Семей',Atyrau:'Атырау',Kostanay:'Костанай',Kyzylorda:'Кызылорда',Uralsk:'Уральск',Oral:'Уральск',Petropavl:'Петропавловск',Aktau:'Актау',Temirtau:'Темиртау',Turkestan:'Туркестан',Taldykorgan:'Талдыкорган',Ekibastuz:'Экибастуз',Kaskelen:'Каскелен',Talgar:'Талгар',Konaev:'Конаев',Moscow:'Москва','Saint Petersburg':'Санкт-Петербург',Tashkent:'Ташкент',Bishkek:'Бишкек',Novosibirsk:'Новосибирск',Omsk:'Омск'};
 const city=c=>{const n=c.replace(/^[A-Z]{2} /,'');return CITY[n]||n};
@@ -1839,7 +1893,7 @@ const SRCN={ig:'instagram',insta:'instagram',instagram_stories:'instagram',insta
 const normSrc=o=>{const r={};for(const[k,v]of Object.entries(o||{})){const n=SRCN[k]||(k.startsWith('instagram')?'instagram':k.startsWith('facebook')?'facebook':k);r[n]=(r[n]||0)+v}return r};
 const kc=(h,b,cls)=>'<div class="acard kc'+(cls?' '+cls:'')+'">'+(h?'<h4>'+h+'</h4>':'')+b+'</div>';
 const row=(a,cls)=>'<div class="krow'+(cls?' '+cls:'')+'">'+a+'</div>';
-const top=(o,n,f)=>{const t=ents(o,n);if(!t.length)return empty;const m=t[0][1];return '<div class="khb" style="--n:'+t.length+'">'+t.map(([k,v])=>'<div class="r"><span>'+esc(f?f(k):nm(k))+'</span><b>'+v+'</b><i style="--w:'+Math.max(3,Math.round(v/m*100))+'%"></i></div>').join('')+'</div>'};
+const top=(o,n,f,icf)=>{const t=ents(o,n);if(!t.length)return empty;const m=t[0][1];return '<div class="khb" style="--n:'+t.length+'">'+t.map(([k,v])=>'<div class="r"><span>'+(icf?icf(k):'')+esc(f?f(k):nm(k))+'</span><b>'+v+'</b><i style="--w:'+Math.max(3,Math.round(v/m*100))+'%"></i></div>').join('')+'</div>'};
 /* доли одной полосой: устройства, откуда вопросы */
 const split=(o,f)=>{const t=ents(o,4),all=sum(o);if(!all)return empty;return '<div class="ksplit"><div class="bar">'+t.map(([k,v],i)=>'<i style="flex:'+v+';background:'+COL[i%COL.length]+'"></i>').join('')+'</div><div class="lg">'+t.map(([k,v],i)=>'<span><i style="background:'+COL[i%COL.length]+'"></i>'+esc(f?f(k):nm(k))+' <b>'+Math.round(v/all*100)+'%</b></span>').join('')+'</div></div>'};
 function qview(){const n=items.length,wait=items.filter(x=>x.status==='new'||x.status==='draft').length,done=items.filter(x=>grp(x)==='answered');
@@ -1847,11 +1901,11 @@ function qview(){const n=items.length,wait=items.filter(x=>x.status==='new'||x.s
   const now=new Date();now.setHours(0,0,0,0);const mon=new Date(now);mon.setDate(now.getDate()-((now.getDay()+6)%7));const wk=[];
   for(let i=7;i>=0;i--){const s=new Date(mon);s.setDate(mon.getDate()-7*i);const e=new Date(s);e.setDate(s.getDate()+7);wk.push({s,c:items.filter(x=>x.ts>=s&&x.ts<e).length})}
   const mx=Math.max(1,...wk.map(w=>w.c)),dd=d=>String(d.getDate()).padStart(2,'0')+'.'+String(d.getMonth()+1).padStart(2,'0');
-  const h=row(kp([[n,'вопросов всего'],[wait,'ждут ответа'],[done.length,'отвечено'],[avg===null?'–':(avg<1?'< 1':Math.round(avg))+' дн.','время ответа']]),'k4')
-   +kc('По неделям <span class="ktip" id="kq-tip"></span>','<div class="kbars kgrow" id="kq-b">'+wk.map(w=>'<div><b>'+w.c+'</b><i style="height:'+Math.round(w.c/mx*100)+'%"></i><em>'+dd(w.s)+'</em></div>').join('')+'</div>','kg')
-   +kc('Откуда вопросы',split({app:items.filter(x=>x.src==='app').length,site:items.filter(x=>x.src!=='app').length},k=>k==='app'?'из «Тонуса»':'с сайта'))
-   +kc('Где показаны ответы',top({a:done.filter(x=>!inApp(x)&&!onSite(x)).length,b:items.filter(inApp).length,c:items.filter(onSite).length,d:items.filter(x=>x.status==='hidden').length},4,k=>({a:'Только автору',b:'В приложении',c:'На сайте',d:'Скрыто'})[k]),'kopt kf');
-  $('ks-body').innerHTML='<div class="kdash">'+h+'</div>';const b=$('kq-b');if(b)tapBars(b.parentElement,$('kq-tip'),wk.map(w=>'неделя с '+dd(w.s)+': '+w.c))}
+  const h=row(kp([[n,'вопросов','q'],[wait,'ждут ответа','wait'],[done.length,'отвечено','done'],[avg===null?'–':(avg<1?'< 1':Math.round(avg))+' дн.','на ответ','clock']]),'k4')
+   +kc('По неделям <span class="ktip" id="kq-tip"></span>','<div class="kbars kgrow" id="kq-b">'+wk.map((w,i)=>'<div style="--i:'+i+'"><b>'+w.c+'</b><i style="height:'+Math.round(w.c/mx*100)+'%"></i><em>'+dd(w.s)+'</em></div>').join('')+'</div>','kg')
+   +kc('Откуда вопросы',rings({app:items.filter(x=>x.src==='app').length,site:items.filter(x=>x.src!=='app').length},k=>k==='app'?'«Тонус»':'сайт',k=>ki(k==='app'?'app':'site')))
+   +kc('Где показаны ответы',top({a:done.filter(x=>!inApp(x)&&!onSite(x)).length,b:items.filter(inApp).length,c:items.filter(onSite).length,d:items.filter(x=>x.status==='hidden').length},4,k=>({a:'Только автору',b:'В приложении',c:'На сайте',d:'Скрыто'})[k],k=>ki(({a:'user',b:'app',c:'site',d:'eye'})[k])),'kopt kf');
+  $('ks-body').innerHTML='<div class="kdash">'+h+'</div>';anim($('ks-body'));const b=$('kq-b');if(b)tapBars(b.parentElement,$('kq-tip'),wk.map(w=>'неделя с '+dd(w.s)+': '+w.c))}
 function render(){per();if(sv==='q')return qview();const box=$('ks-body');const r=R;
   if(!r){box.innerHTML=card('','<p class="ksoon">Загружаю…</p>');return}
   if(r.err){box.innerHTML=card('',r.err);return}
@@ -1860,19 +1914,19 @@ function render(){per();if(sv==='q')return qview();const box=$('ks-body');const 
   if(sv==='o'){const mx=Math.max(1,...r.per.map(x=>Math.max(x.us,x.ua))),step=r.per.length>14?Math.ceil(r.per.length/6):1,dd=x=>x.d.slice(8)+'.'+x.d.slice(5,7);
     const f0=r.uniq.all||0,fr=v=>f0?Math.max(3,Math.round(v/f0*100)):0,pc=v=>f0?Math.round(v/f0*100)+'%':'';
     const per=pf?(pf===pt?fd(pf):'с '+fd(pf)+' по '+fd(pt)):vd===1?'сегодня':'за '+vd+' дней';
-    const chart=r.per.length>1?'<div class="kbars two kgrow" id="ko-b">'+r.per.map((x,i)=>'<div><div class="pair"><i class="s" style="height:'+Math.round(x.us/mx*100)+'%"></i><i style="height:'+Math.round(x.ua/mx*100)+'%"></i></div><em>'+(i%step===0?dd(x):'&nbsp;')+'</em></div>').join('')+'</div>'
+    const chart=r.per.length>1?'<div class="kbars two kgrow" id="ko-b">'+r.per.map((x,i)=>'<div style="--i:'+i+'"><div class="pair"><i class="s" style="height:'+Math.round(x.us/mx*100)+'%"></i><i style="height:'+Math.round(x.ua/mx*100)+'%"></i></div><em>'+(i%step===0?dd(x):'&nbsp;')+'</em></div>').join('')+'</div>'
       :split({s:r.uniq.site||0,a:r.uniq.app||0},k=>k==='s'?'сайт':'«Тонус»');
     h=kc('','<div class="kbig"><b>'+f0+'</b><span>человек зашли '+per+'</span><span class="ktip" id="ko-tip"></span></div>'+chart+(r.per.length>1?'<div class="klg"><span><i style="background:#C9B4F5"></i>сайт '+(r.uniq.site||0)+'</span><span><i style="background:linear-gradient(#F2A6C9,#9B7BE0)"></i>«Тонус» '+(r.uniq.app||0)+'</span><span class="r">просмотров '+((D['view:site']||0)+(D['view:app']||0))+'</span></div>':''),r.per.length>1?'kg':'')
-     +(r.per.length>1?'':row(kp([[r.uniq.site||0,'на сайте'],[r.uniq.app||0,'в «Тонусе»'],[(D['view:site']||0)+(D['view:app']||0),'просмотров']]),'k3'))
-     +kc('Путь пациентки','<div class="kfun">'+[['Зашли',f0],['Открыли «Тонус»',r.uniq.app||0],['Прошли тест',tests],['Установили на экран',r.uniq.pwa||0],['Написали в WhatsApp',wa]].map(([t,v])=>'<div class="s" style="--w:'+fr(v)+'%"><span>'+t+'</span><span><b>'+v+'</b><em>'+pc(v)+'</em></span></div>').join('')+'</div>',r.per.length>1?'':'kf');
-    box.innerHTML='<div class="kdash">'+h+'</div>';if($('ko-b'))tapBars($('ko-b').parentElement,$('ko-tip'),r.per.map(x=>dd(x)+': сайт '+x.us+', «Тонус» '+x.ua));return}
+     +row(kp(r.per.length>1?[[r.uniq.site||0,'на сайте','site'],[r.uniq.app||0,'в «Тонусе»','app'],[wa,'в WhatsApp','wa']]:[[r.uniq.site||0,'на сайте','site'],[r.uniq.app||0,'в «Тонусе»','app'],[(D['view:site']||0)+(D['view:app']||0),'просмотров','eye']]),r.per.length>1?'k3 kopt':'k3')
+     +kc('Путь пациентки','<div class="kfun">'+[['Зашли',f0,'user'],['Открыли «Тонус»',r.uniq.app||0,'app'],['Прошли тест',tests,'test'],['Установили на экран',r.uniq.pwa||0,'phone'],['Написали в WhatsApp',wa,'wa']].map(([t,v,ic],i)=>'<div class="s" style="--w:'+fr(v)+'%;--i:'+i+'"><span>'+ki(ic)+t+'</span><span><b>'+v+'</b><em>'+pc(v)+'</em></span></div>').join('')+'</div>',r.per.length>1?'':'kf');
+    box.innerHTML='<div class="kdash">'+h+'</div>';if($('ko-b'))tapBars($('ko-b').parentElement,$('ko-tip'),r.per.map(x=>dd(x)+': сайт '+x.us+', «Тонус» '+x.ua));anim(box);return}
   if(sv==='a'){h=kc('Откуда пришли',don(normSrc(S.src),'заходов'))
      +row(kc('Страны',top(S.g,5))+kc('Города',top(S.c,5,city)),'kgr')
-     +kc('Устройства',split(S.dv))}
-  if(sv==='b'){h=row(kp([[sum(S.ex),'подходов'],[mins,'за заход'],[sum(S.art),'статей'],[tests,'тестов']]),'k4')
-     +row(kc('Разделы',top(S.sec,5))+kc('Упражнения',top(S.ex,5)),'kgr')
-     +row(kc('Статьи',top(S.art,3))+kc('Результат теста',top(S.test,3)),'kopt')}
-  box.innerHTML='<div class="kdash">'+h+'</div>'}
+     +kc('Устройства',rings(S.dv,null,k=>ki(k==='компьютер'?'laptop':'phone')))}
+  if(sv==='b'){h=row(kp([[sum(S.ex),'подходов','sets'],[mins,'за заход','clock'],[sum(S.art),'статей','book'],[tests,'тестов','test']]),'k4')
+     +row(kc('Разделы',top(S.sec,5,null,secIc))+kc('Упражнения',top(S.ex,5,null,exIc)),'kgr')
+     +kc('Результат теста',rings(S.test),'kopt')}
+  box.innerHTML='<div class="kdash">'+h+'</div>';anim(box)}
 async function visits(){R=null;render();
   const r=await fetch('/api/stats',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(pf?{key,from:pf,to:pt}:{key,days:vd})}).then(r=>r.json()).catch(()=>null);
   if(!r||!r.ok)R={err:'<p class="ksoon">Нет связи. Потяните экран вниз, чтобы обновить</p>'};
