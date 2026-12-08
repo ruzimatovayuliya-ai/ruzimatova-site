@@ -665,6 +665,11 @@ nav{align-items:center}nav a{display:inline-flex;align-items:center;justify-cont
 /* видеоинструкции к разделам (08.12): кнопка-плей в шапке раздела, ролик с YouTube в том же оверлее, что видеоуроки */
 .hw{flex:none;width:32px;height:32px;border:0;padding:0;margin:0;background:none;border-radius:50%;cursor:pointer;display:flex;-webkit-tap-highlight-color:transparent}.hw[hidden]{display:none}.hw svg{width:100%;height:100%;display:block}.hw.new{animation:hwp 2s ease-in-out infinite}@keyframes hwp{0%,100%{box-shadow:0 0 0 0 #C9B4F566}50%{box-shadow:0 0 0 7px #C9B4F500}}
 .vov iframe{width:100%;height:100%;border:0;display:block;background:#0c0912}
+.vov.pop{background:#1d1629b8;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);padding:0 14px;animation:vpop .25s ease}
+.vov.pop .vbox{position:relative;width:100%;animation:vbox .3s cubic-bezier(.2,.9,.3,1.2)}
+.vov.pop iframe{height:auto;aspect-ratio:16/9;border-radius:18px;box-shadow:0 0 0 2px #C9B4F566,0 24px 50px -16px #000c}
+.vov.pop .vx{position:absolute;top:auto;bottom:calc(100% + 12px);right:0;background:#ffffff26}
+@keyframes vpop{from{opacity:0}}@keyframes vbox{from{opacity:0;transform:scale(.92)}}
 button.art{border:0;width:100%;text-align:left;color:inherit;font:inherit;cursor:pointer;grid-template-columns:44px 1fr 16px!important}
 .art .chev{width:16px;height:16px;color:var(--a-mut)}
 .qsec{display:flex;flex-direction:column;gap:8px}.qsec[hidden],#arts-h[hidden]{display:none!important}
@@ -1653,7 +1658,7 @@ function drawVids(){const r=document.getElementById('vrow');
 /* Видеоинструкции к разделам: вставьте ссылку YouTube (любую: youtu.be, shorts, watch?v=) – [RU, KZ]. Пустая KZ – покажется RU. Пустые обе – кнопки нет. */
 const HOWTO={today:['https://youtu.be/azrpg1SwX9Y',''],train:['https://youtu.be/azrpg1SwX9Y',''],cycle:['',''],read:['',''],club:['','']};
 /* карточка видео вверху раздела, пока его не посмотрели: [RU, RU акцент, KZ, KZ акцент, секунд] */
-const HOWTO_T={today:['Как пользоваться','приложением','Қосымшаны','қалай қолдану',10],train:['Как пользоваться','приложением','Қосымшаны','қалай қолдану',10]};
+const HOWTO_T={today:['Как пользоваться','приложением','Қосымшаны','қалай қолдану',10],train:['Как пользоваться','приложением','Қосымшаны','қалай қолдану',10],cycle:['Как вести','дневник цикла','Цикл күнделігін','қалай жүргізу',9]};
 const ytId=u=>{u=(u||'').trim();const m=u.match(/(?:youtu\.be\/|shorts\/|embed\/|[?&]v=)([\w-]{11})/);return m?m[1]:/^[\w-]{11}$/.test(u)?u:''};
 function drawHow(){let seen={};try{seen=JSON.parse(localStorage.getItem('hw_seen')||'{}')}catch(e){}
   document.querySelectorAll('.phone .as[data-s]').forEach(sec=>{const h=sec.dataset.s,v=HOWTO[h]||[],id=ytId(lang==='kz'&&v[1]?v[1]:v[0]),m=HOWTO_T[h]||HOWTO_T.today;let c=sec.querySelector('.howc');
@@ -1666,8 +1671,8 @@ function drawHow(){let seen={};try{seen=JSON.parse(localStorage.getItem('hw_seen
     if(!b.innerHTML)b.innerHTML=mic('play');b.setAttribute('aria-label',lang==='kz'?b.dataset.kzAl:'Видеоинструкция');b.classList.toggle('new',!!id&&!seen[b.dataset.h]);
     b.onclick=()=>{seen[b.dataset.h]=1;try{localStorage.setItem('hw_seen',JSON.stringify(seen))}catch(e){}b.classList.remove('new');playYT(b.dataset.id,b.dataset.h)}})}
 function playYT(id,sec){if(!id)return;if(EVP==='app')ev('vid','how-'+sec);const scr=document.querySelector('.phone .scr');let o=document.getElementById('vov');if(o)o.remove();
-  o=document.createElement('div');o.id='vov';o.className='vov';o.innerHTML='<iframe src="https://www.youtube-nocookie.com/embed/'+id+'?autoplay=1&playsinline=1&rel=0&modestbranding=1" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen title="'+T('Видеоинструкция','Бейненұсқаулық')+'"></iframe><button class="vx" aria-label="'+T('Закрыть','Жабу')+'"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>';
-  scr.appendChild(o);o.querySelector('.vx').onclick=()=>o.remove()}
+  o=document.createElement('div');o.id='vov';o.className='vov pop';o.innerHTML='<div class="vbox"><iframe src="https://www.youtube-nocookie.com/embed/'+id+'?autoplay=1&playsinline=1&rel=0&modestbranding=1" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen title="'+T('Видеоинструкция','Бейненұсқаулық')+'"></iframe><button class="vx" aria-label="'+T('Закрыть','Жабу')+'"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>';
+  scr.appendChild(o);o.querySelector('.vx').onclick=()=>o.remove();o.onclick=e=>{if(e.target===o)o.remove()}}
 function playVid(v){if(EVP==='app')ev('vid',v[0]);const scr=document.querySelector('.phone .scr');let o=document.getElementById('vov');if(o)o.remove();
   o=document.createElement('div');o.id='vov';o.className='vov';o.innerHTML='<video playsinline controls autoplay src="'+MB+v[0]+'.mp4" poster="'+MB+v[1]+'.jpg"></video><button class="vx" aria-label="'+T('Закрыть','Жабу')+'"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>';
   scr.appendChild(o);o.querySelector('.vx').onclick=()=>o.remove();const vd=o.querySelector('video');vd.play().catch(()=>{});vd.onended=()=>o.remove()}
