@@ -1668,14 +1668,18 @@ function drawHow(){let seen={};try{seen=JSON.parse(localStorage.getItem('hw_seen
     if(!c){c=document.createElement('button');c.type='button';c.className='howc';const hd=sec.querySelector('.ahead');if(hd)hd.after(c);else sec.prepend(c)}
     c.innerHTML='<svg viewBox="0 0 100 100" fill="none" stroke="#fff" stroke-width="1.4"><path d="M50 8C86 32 80 76 50 92 20 76 14 32 50 8Z"/><path d="M50 20C77 39 72 74 50 92 28 74 23 39 50 20Z" opacity=".8"/><path d="M50 32C68 46 64 72 50 92 36 72 32 46 50 32Z" opacity=".6"/></svg><i><svg viewBox="0 0 24 24"><path d="M7.2 6.2v11.6a.8.8 0 0 0 1.2.7l9.2-5.8a.8.8 0 0 0 0-1.4L8.4 5.5a.8.8 0 0 0-1.2.7z" fill="currentColor"/></svg></i><span class="howt"><b>'+T(m[0],m[2])+' <em>'+T(m[1],m[3])+'</em></b><small>'+T('Видео от врача · '+m[4]+' секунд','Дәрігерден бейне · '+m[4]+' секунд')+'</small></span>';
     
-    c.onclick=()=>{for(const k in HOWTO){const w=HOWTO[k]||[];if(ytId(w[0])===ytId(v[0]))seen[k]=1}try{localStorage.setItem('hw_seen',JSON.stringify(seen))}catch(e){}drawHow();playYT(id,h)}});
+    c.onclick=()=>openHow(h)});
   document.querySelectorAll('.hw').forEach(b=>{const v=HOWTO[b.dataset.h]||[],id=ytId(lang==='kz'&&v[1]?v[1]:v[0]);b.hidden=!id;b.dataset.id=id;
     if(!b.innerHTML)b.innerHTML=mic('play');b.setAttribute('aria-label',lang==='kz'?b.dataset.kzAl:'Видеоинструкция');b.classList.toggle('new',!!id&&!seen[b.dataset.h]);
-    b.onclick=()=>{seen[b.dataset.h]=1;try{localStorage.setItem('hw_seen',JSON.stringify(seen))}catch(e){}b.classList.remove('new');playYT(b.dataset.id,b.dataset.h)}})}
+    b.onclick=()=>openHow(b.dataset.h)})}
+/* карточка видео: прячется после досмотра (90%) или после 3 открытий */
+function howMark(h,key){let o={};try{o=JSON.parse(localStorage.getItem(key)||'{}')}catch(e){}const v0=ytId((HOWTO[h]||[])[0]);
+  for(const k in HOWTO){if(ytId((HOWTO[k]||[])[0])===v0)o[k]=key==='hw_cnt'?(o[k]||0)+1:1}try{localStorage.setItem(key,JSON.stringify(o))}catch(e){}return o[h]}
+function openHow(h){const v=HOWTO[h]||[],id=ytId(lang==='kz'&&v[1]?v[1]:v[0]);if(!id)return;if(howMark(h,'hw_cnt')>=3)howMark(h,'hw_seen');playYT(id,h)}
 function playYT(id,sec){if(!id)return;if(EVP==='app')ev('vid','how-'+sec);const scr=document.querySelector('.phone .scr');let o=document.getElementById('vov');if(o)o.remove();
   o=document.createElement('div');o.id='vov';o.className='vov pop';o.innerHTML='<div class="vbox"><div class="vfr"></div><button class="vx" aria-label="'+T('Закрыть','Жабу')+'"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>';
-  scr.appendChild(o);o.querySelector('.vx').onclick=()=>o.remove();o.onclick=e=>{if(e.target===o)o.remove()};
-  const hv=HOWTO_V[sec];if(hv){const v=document.createElement('video');v.setAttribute('playsinline','');v.setAttribute('webkit-playsinline','');v.controls=true;v.preload='auto';v.poster=MB+'how/'+hv+'.jpg';v.src=MB+'how/'+hv+'.mp4';o.querySelector('.vfr').appendChild(v);v.play().catch(()=>{v.muted=true;v.play().catch(()=>{})});v.onended=()=>o.remove();return}
+  scr.appendChild(o);const cls=()=>{o.remove();drawHow()};o.querySelector('.vx').onclick=cls;o.onclick=e=>{if(e.target===o)cls()};
+  const hv=HOWTO_V[sec];if(hv){const v=document.createElement('video');v.setAttribute('playsinline','');v.setAttribute('webkit-playsinline','');v.controls=true;v.preload='auto';v.poster=MB+'how/'+hv+'.jpg';v.src=MB+'how/'+hv+'.mp4';o.querySelector('.vfr').appendChild(v);v.play().catch(()=>{v.muted=true;v.play().catch(()=>{})});v.ontimeupdate=()=>{if(v.duration&&v.currentTime/v.duration>=.9&&!v._s){v._s=1;howMark(sec,'hw_seen')}};v.onended=cls;return}
   const f=document.createElement('iframe');f.setAttribute('allow','autoplay; encrypted-media; picture-in-picture; fullscreen');f.setAttribute('allowfullscreen','');f.setAttribute('playsinline','');f.setAttribute('referrerpolicy','strict-origin-when-cross-origin');f.title=T('Видеоинструкция','Бейненұсқаулық');f.src='https://www.youtube.com/embed/'+id+'?autoplay=1&playsinline=1&rel=0&modestbranding=1&origin='+encodeURIComponent(location.origin);o.querySelector('.vfr').appendChild(f);
   o.querySelector('.vx').onclick=()=>o.remove();o.onclick=e=>{if(e.target===o)o.remove()}}
 function playVid(v){if(EVP==='app')ev('vid',v[0]);const scr=document.querySelector('.phone .scr');let o=document.getElementById('vov');if(o)o.remove();
