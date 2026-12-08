@@ -357,6 +357,19 @@ a.badge{display:block;text-decoration:none;cursor:pointer;transition:transform .
 a.badge:hover{box-shadow:0 14px 34px -10px #5E3FA366}
 .badge em{display:block;font-style:normal;font-weight:700;color:#7A55B8;margin-top:6px;font-size:14px}
 .app-cta{display:flex;flex-wrap:wrap;gap:12px;margin:22px 0 10px}
+.hello{display:flex;align-items:center;gap:14px;margin:14px 0 0;padding:10px 14px 10px 10px;max-width:420px;border:0;border-radius:20px;background:#fff;box-shadow:0 14px 34px -18px color-mix(in srgb,var(--g1) 55%,transparent);font:inherit;color:inherit;text-align:left;cursor:pointer;transition:transform .3s ease}
+.hello:hover{transform:translateY(-2px)}
+.hello img{width:56px;height:56px;border-radius:50%;object-fit:cover;flex:none;box-shadow:0 0 0 3px #fff,0 0 0 5px #D9C6F2}
+.hello-t{display:flex;flex-direction:column;gap:2px;flex:1;min-width:0}
+.hello-t b{font-size:16px;line-height:1.25}
+.hello-t span{font-size:14px;color:var(--muted)}
+.hello-p{width:44px;height:44px;border-radius:50%;background:var(--grad);color:#fff;display:flex;align-items:center;justify-content:center;flex:none}
+.hello-p svg{width:20px;height:20px;margin-left:2px}
+.hello-go{position:absolute;inset:0;width:100%;height:100%;border:0;padding:0;cursor:pointer;background:#0c0912 center/cover no-repeat;display:flex;align-items:center;justify-content:center}
+.hello-go .hello-p{width:72px;height:72px;box-shadow:0 12px 30px -10px #2b1440aa;animation:pulse 2.4s ease-out infinite}
+.hello-go .hello-p svg{width:30px;height:30px}
+.hello-t b,.hello-t span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+@media (max-width:420px){.hello{gap:12px;padding:8px 12px 8px 8px}.hello img{width:48px;height:48px}.hello-p{width:40px;height:40px}.hello-t b{font-size:15px}.hello-t span{font-size:13px}}
 .go-app{display:grid;gap:4px;margin:18px 0 6px;padding:16px 18px;border-radius:18px;background:linear-gradient(125deg,#8F6BDA,#B583D6 50%,#E59CC6);color:#fff;text-decoration:none;box-shadow:0 14px 30px -14px #8F6BDA}
 .go-app span{opacity:.9;font-size:14px}.go-app em{font-style:normal;font-weight:700;margin-top:4px}
 

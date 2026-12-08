@@ -363,6 +363,19 @@ a.badge{display:block;text-decoration:none;cursor:pointer;transition:transform .
 a.badge:hover{box-shadow:0 14px 34px -10px #5E3FA366}
 .badge em{display:block;font-style:normal;font-weight:700;color:#7A55B8;margin-top:6px;font-size:14px}
 .app-cta{display:flex;flex-wrap:wrap;gap:12px;margin:22px 0 10px}
+.hello{display:flex;align-items:center;gap:14px;margin:14px 0 0;padding:10px 14px 10px 10px;max-width:420px;border:0;border-radius:20px;background:#fff;box-shadow:0 14px 34px -18px color-mix(in srgb,var(--g1) 55%,transparent);font:inherit;color:inherit;text-align:left;cursor:pointer;transition:transform .3s ease}
+.hello:hover{transform:translateY(-2px)}
+.hello img{width:56px;height:56px;border-radius:50%;object-fit:cover;flex:none;box-shadow:0 0 0 3px #fff,0 0 0 5px #D9C6F2}
+.hello-t{display:flex;flex-direction:column;gap:2px;flex:1;min-width:0}
+.hello-t b{font-size:16px;line-height:1.25}
+.hello-t span{font-size:14px;color:var(--muted)}
+.hello-p{width:44px;height:44px;border-radius:50%;background:var(--grad);color:#fff;display:flex;align-items:center;justify-content:center;flex:none}
+.hello-p svg{width:20px;height:20px;margin-left:2px}
+.hello-go{position:absolute;inset:0;width:100%;height:100%;border:0;padding:0;cursor:pointer;background:#0c0912 center/cover no-repeat;display:flex;align-items:center;justify-content:center}
+.hello-go .hello-p{width:72px;height:72px;box-shadow:0 12px 30px -10px #2b1440aa;animation:pulse 2.4s ease-out infinite}
+.hello-go .hello-p svg{width:30px;height:30px}
+.hello-t b,.hello-t span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+@media (max-width:420px){.hello{gap:12px;padding:8px 12px 8px 8px}.hello img{width:48px;height:48px}.hello-p{width:40px;height:40px}.hello-t b{font-size:15px}.hello-t span{font-size:13px}}
 .go-app{display:grid;gap:4px;margin:18px 0 6px;padding:16px 18px;border-radius:18px;background:linear-gradient(125deg,#8F6BDA,#B583D6 50%,#E59CC6);color:#fff;text-decoration:none;box-shadow:0 14px 30px -14px #8F6BDA}
 .go-app span{opacity:.9;font-size:14px}.go-app em{font-style:normal;font-weight:700;margin-top:4px}
 
@@ -804,6 +817,7 @@ button.art{border:0;width:100%;text-align:left;color:inherit;font:inherit;cursor
       <li><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a4 4 0 0 1 4 4v1a4 4 0 0 1-8 0V7a4 4 0 0 1 4-4z"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/></svg></span><div><b data-kz="Дәрігер бекіткен жаттығулар">Упражнения от врача</b><span data-kz="Кегель, тыныс алу, цикл күнделігі, мақалалар мен дәрігерге сұрақ">Кегель, дыхание, дневник цикла, статьи и вопросы врачу</span></div></li>
       <li><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 16v-5a6 6 0 0 1 12 0v5l1.5 2h-15z"/><path d="M10 20a2 2 0 0 0 4 0"/></svg></span><div><b data-kz="Ақырын еске салу">Тихие напоминания</b><span data-kz="Күніне бір рет, мәтінсіз">Раз в день, без лишних слов</span></div></li>
     </ul>
+    <button class="hello" type="button" data-yt="tbamo8kAPq8"><img src="media/hello-thumb.jpg" alt="" width="56" height="56"><span class="hello-t"><b data-kz="«Тонусты» неге жасадым">Зачем я создала «Тонус»</b><span data-kz="Дәрігердің сәлемі, 1 минут">Приветствие врача, 1 минута</span></span><span class="hello-p" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8.5 6.2v11.6a.8.8 0 0 0 1.2.7l9.2-5.8a.8.8 0 0 0 0-1.4L9.7 5.5a.8.8 0 0 0-1.2.7z" fill="currentColor"/></svg></span></button>
     <div class="cta app-cta"><a class="btn main" href="/app/" data-kz="Жаттықтырғышты ашу">Открыть тренажёр</a><a class="btn" href="#test" data-kz="Алдымен тесттен өту">Сначала пройти тест</a></div>
     <p class="note" data-kz="Тегін, тіркеусіз. Ашылған соң телефонның «Үй» экранына қосыңыз – қосымша сияқты жұмыс істейді">Бесплатно и без регистрации. После открытия добавьте на экран «Домой» – будет работать как приложение</p>
   </div>
@@ -1713,6 +1727,12 @@ function appRender(){drawHow();
 appRender();
 
 /* анимации сайта */
+/* приветствие врача (08.12): ролик YouTube играет в экране телефона рядом */
+document.querySelectorAll('.hello').forEach(b=>b.onclick=()=>{const ph=document.querySelector('#trainer .phone'),scr=ph.querySelector('.scr');let o=document.getElementById('vov');if(o)o.remove();
+  o=document.createElement('div');o.id='vov';o.className='vov hello-ov';o.innerHTML='<button class="hello-go" style="background-image:url(media/hello-cover.jpg)" aria-label="'+T('Смотреть видео','Бейнені көру')+'"><span class="hello-p"><svg viewBox="0 0 24 24"><path d="M8.5 6.2v11.6a.8.8 0 0 0 1.2.7l9.2-5.8a.8.8 0 0 0 0-1.4L9.7 5.5a.8.8 0 0 0-1.2.7z" fill="currentColor"/></svg></span></button><button class="vx" aria-label="'+T('Закрыть','Жабу')+'"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>';
+  scr.appendChild(o);o.querySelector('.vx').onclick=()=>o.remove();
+  o.querySelector('.hello-go').onclick=e=>{ev('vid','hello');e.currentTarget.outerHTML='<iframe src="https://www.youtube-nocookie.com/embed/'+b.dataset.yt+'?autoplay=1&playsinline=1&rel=0&modestbranding=1" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen title="'+T('Приветствие врача','Дәрігердің сәлемі')+'"></iframe>'};
+  const r=ph.getBoundingClientRect();if(r.top<0||r.bottom>innerHeight)ph.scrollIntoView({behavior:'smooth',block:'center'})});
 (function(){
   const ppl=document.getElementById('ppl');
   if(ppl){const fig="url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 26 34'%3E%3Ccircle cx='13' cy='7' r='6'/%3E%3Cpath d='M13 14c-6 0-10 5-11 12l-1 8h24l-1-8c-1-7-5-12-11-12z'/%3E%3C/svg%3E\")";
