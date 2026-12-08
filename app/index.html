@@ -262,16 +262,16 @@ footer{padding-block:28px 40px;font-size:13px;color:var(--muted);display:flex;fl
 .cyc-bar i{display:block;height:100%;background:linear-gradient(90deg,#F2A6C9,#E46FA8);border-radius:6px}
 .tip{background:linear-gradient(140deg,#F2A6C9,#B794F6);color:#2B1450}
 .tip h4{color:#2B1450aa}
-.howc{container-type:inline-size;position:relative;display:block;width:100%;flex:none;aspect-ratio:16/9;margin-bottom:10px;padding:0;border:0;border-radius:18px;overflow:hidden;cursor:pointer;background:#0c0912;font:inherit;text-align:left;color:#fff;box-shadow:0 0 0 2px #C9B4F5aa,0 10px 30px -12px #E59CC6aa}
+.howc{position:relative;display:flex;align-items:center;gap:12px;width:100%;flex:none;min-height:76px;margin-bottom:10px;padding:12px 14px;border:0;border-radius:18px;overflow:hidden;cursor:pointer;background:linear-gradient(125deg,#6E4FC4 0%,#9A72D8 55%,#D38BC4 100%);font:inherit;text-align:left;color:#fff;box-shadow:0 10px 26px -14px #E59CC6}
 .howc[hidden]{display:none}
-.as[data-s=today] .howc{flex:1 1 auto;aspect-ratio:auto;min-height:150px}
-.howc img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
-.howc i{position:absolute;left:14px;bottom:12px;width:48px;height:48px;border-radius:50%;background:linear-gradient(125deg,#8F6BDA,#E59CC6);color:#fff;display:flex;align-items:center;justify-content:center;animation:hwq 2s ease-in-out infinite}
-.howc i svg{width:22px;height:22px;display:block}
-@keyframes hwq{0%,100%{box-shadow:0 0 0 0 #ffffff80}50%{box-shadow:0 0 0 12px #ffffff00}}
-.howt{position:absolute;left:74px;right:12px;bottom:14px;display:flex;flex-direction:column;gap:2px}
-.howt b{font-size:clamp(11px,4.3cqw,16px);line-height:1.2;white-space:nowrap}
-.howt small{font-size:11px;font-weight:600;color:#ffffffcc}
+.howc>svg{position:absolute;right:-18px;top:50%;width:120px;height:120px;transform:translateY(-50%);opacity:.55;pointer-events:none}
+.howc i{position:relative;flex:none;width:44px;height:44px;border-radius:50%;background:#fff;color:#7A55B8;display:flex;align-items:center;justify-content:center;animation:hwq 2s ease-in-out infinite}
+.howc i svg{width:20px;height:20px;display:block}
+@keyframes hwq{0%,100%{box-shadow:0 0 0 0 #ffffff90}50%{box-shadow:0 0 0 9px #ffffff00}}
+.howt{position:relative;display:flex;flex-direction:column;gap:3px;min-width:0}
+.howt b{font-size:17px;font-weight:800;line-height:1.15;letter-spacing:-.01em}
+.howt b em{font-style:normal;color:#FFD6EC}
+.howt small{font-size:11px;font-weight:600;color:#ffffffc0}
 .tip p{margin:0;font-size:12px;font-weight:600;line-height:1.4}
 .achip{font:700 11px var(--body);border:0;border-radius:10px;padding:8px 10px;background:var(--a-acc);color:var(--a-bg);cursor:pointer}
 .ring{width:58%;margin:4px auto 0}
@@ -1443,15 +1443,15 @@ function drawVids(){const r=document.getElementById('vrow');
   r.querySelectorAll('button.vc').forEach(b=>b.onclick=()=>playVid(VIDS[+b.dataset.v]));typo(r);requestAnimationFrame(fitVids)}
 /* Видеоинструкции к разделам: вставьте ссылку YouTube (любую: youtu.be, shorts, watch?v=) – [RU, KZ]. Пустая KZ – покажется RU. Пустые обе – кнопки нет. */
 const HOWTO={today:['https://youtu.be/azrpg1SwX9Y',''],train:['https://youtu.be/azrpg1SwX9Y',''],cycle:['',''],read:['',''],club:['','']};
-/* карточка видео вверху раздела, пока его не посмотрели: [RU, KZ, секунд, картинка в /media] */
-const HOWTO_T={today:['Как пользоваться приложением','Қосымшаны қалай қолдану',10,'howto-today.jpg'],train:['Как пользоваться приложением','Қосымшаны қалай қолдану',10,'howto-today.jpg']};
+/* карточка видео вверху раздела, пока его не посмотрели: [RU, RU акцент, KZ, KZ акцент, секунд] */
+const HOWTO_T={today:['Как пользоваться','приложением','Қосымшаны','қалай қолдану',10],train:['Как пользоваться','приложением','Қосымшаны','қалай қолдану',10]};
 const ytId=u=>{u=(u||'').trim();const m=u.match(/(?:youtu\.be\/|shorts\/|embed\/|[?&]v=)([\w-]{11})/);return m?m[1]:/^[\w-]{11}$/.test(u)?u:''};
 function drawHow(){let seen={};try{seen=JSON.parse(localStorage.getItem('hw_seen')||'{}')}catch(e){}
   document.querySelectorAll('.phone .as[data-s]').forEach(sec=>{const h=sec.dataset.s,v=HOWTO[h]||[],id=ytId(lang==='kz'&&v[1]?v[1]:v[0]),m=HOWTO_T[h]||HOWTO_T.today;let c=sec.querySelector('.howc');
     const on=!!id&&!seen[h];if(!on){if(c)c.remove();if(h==='today'){const wk=sec.querySelector('.bars');if(wk)wk.closest('.acard').hidden=false}return}
     if(!c){c=document.createElement('button');c.type='button';c.className='howc';const hd=sec.querySelector('.ahead');if(hd)hd.after(c);else sec.prepend(c)}
-    c.innerHTML='<img src="/media/'+m[3]+'" alt=""><i>'+'<svg viewBox="0 0 24 24"><path d="M7.2 6.2v11.6a.8.8 0 0 0 1.2.7l9.2-5.8a.8.8 0 0 0 0-1.4L8.4 5.5a.8.8 0 0 0-1.2.7z" fill="currentColor"/></svg></i><span class="howt"><b>'+T(m[0],m[1])+'</b><small>'+T('Видео от врача · ','Дәрігерден бейне · ')+m[2]+T(' секунд',' секунд')+'</small></span>';
-    if(h==='today'){const wk=sec.querySelector('.bars');if(wk)wk.closest('.acard').hidden=true}
+    c.innerHTML='<svg viewBox="0 0 100 100" fill="none" stroke="#fff" stroke-width="1.4"><path d="M50 8C86 32 80 76 50 92 20 76 14 32 50 8Z"/><path d="M50 20C77 39 72 74 50 92 28 74 23 39 50 20Z" opacity=".8"/><path d="M50 32C68 46 64 72 50 92 36 72 32 46 50 32Z" opacity=".6"/></svg><i><svg viewBox="0 0 24 24"><path d="M7.2 6.2v11.6a.8.8 0 0 0 1.2.7l9.2-5.8a.8.8 0 0 0 0-1.4L8.4 5.5a.8.8 0 0 0-1.2.7z" fill="currentColor"/></svg></i><span class="howt"><b>'+T(m[0],m[2])+' <em>'+T(m[1],m[3])+'</em></b><small>'+T('Видео от врача · '+m[4]+' секунд','Дәрігерден бейне · '+m[4]+' секунд')+'</small></span>';
+    
     c.onclick=()=>{for(const k in HOWTO){const w=HOWTO[k]||[];if(ytId(w[0])===ytId(v[0]))seen[k]=1}try{localStorage.setItem('hw_seen',JSON.stringify(seen))}catch(e){}drawHow();playYT(id,h)}});
   document.querySelectorAll('.hw').forEach(b=>{const v=HOWTO[b.dataset.h]||[],id=ytId(lang==='kz'&&v[1]?v[1]:v[0]);b.hidden=!id;b.dataset.id=id;
     if(!b.innerHTML)b.innerHTML=mic('play');b.setAttribute('aria-label',lang==='kz'?b.dataset.kzAl:'Видеоинструкция');b.classList.toggle('new',!!id&&!seen[b.dataset.h]);
