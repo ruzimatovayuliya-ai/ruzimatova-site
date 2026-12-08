@@ -1453,7 +1453,7 @@ const HOWTO={today:['https://youtu.be/azrpg1SwX9Y',''],train:['https://youtu.be/
 const HOWTO_V={today:'how-1',train:'how-1',cycle:'how-2',read:'how-3',club:'how-4'};
 const HOWTO_T={today:['Как пользоваться','приложением','Қосымшаны','қалай қолдану',10],train:['Как пользоваться','приложением','Қосымшаны','қалай қолдану',10],cycle:['Как вести','дневник цикла','Цикл күнделігін','қалай жүргізу',9],read:['Как задать','вопрос врачу','Дәрігерге','қалай сұрақ қою',7],club:['Как собирать','лепестки','Жапырақша','қалай жиналады',7]};
 const ytId=u=>{u=(u||'').trim();const m=u.match(/(?:youtu\.be\/|shorts\/|embed\/|[?&]v=)([\w-]{11})/);return m?m[1]:/^[\w-]{11}$/.test(u)?u:''};
-function drawHow(){let seen={};try{seen=JSON.parse(localStorage.getItem('hw_seen')||'{}')}catch(e){}
+function drawHow(){let seen={};try{seen=JSON.parse(localStorage.getItem('hw_done')||'{}')}catch(e){}
   document.querySelectorAll('.phone .as[data-s]').forEach(sec=>{const h=sec.dataset.s,v=HOWTO[h]||[],id=ytId(lang==='kz'&&v[1]?v[1]:v[0]),m=HOWTO_T[h]||HOWTO_T.today;let c=sec.querySelector('.howc');
     const on=!!id&&!seen[h];if(!on){if(c)c.remove();if(h==='today'){const wk=sec.querySelector('.bars');if(wk)wk.closest('.acard').hidden=false}return}
     if(!c){c=document.createElement('button');c.type='button';c.className='howc';const hd=sec.querySelector('.ahead');if(hd)hd.after(c);else sec.prepend(c)}
@@ -1465,12 +1465,12 @@ function drawHow(){let seen={};try{seen=JSON.parse(localStorage.getItem('hw_seen
     b.onclick=()=>openHow(b.dataset.h)})}
 /* карточка видео: прячется после досмотра (90%) или после 3 открытий */
 function howMark(h,key){let o={};try{o=JSON.parse(localStorage.getItem(key)||'{}')}catch(e){}const v0=ytId((HOWTO[h]||[])[0]);
-  for(const k in HOWTO){if(ytId((HOWTO[k]||[])[0])===v0)o[k]=key==='hw_cnt'?(o[k]||0)+1:1}try{localStorage.setItem(key,JSON.stringify(o))}catch(e){}return o[h]}
-function openHow(h){const v=HOWTO[h]||[],id=ytId(lang==='kz'&&v[1]?v[1]:v[0]);if(!id)return;if(howMark(h,'hw_cnt')>=3)howMark(h,'hw_seen');playYT(id,h)}
+  for(const k in HOWTO){if(ytId((HOWTO[k]||[])[0])===v0)o[k]=key==='hw_opn'?(o[k]||0)+1:1}try{localStorage.setItem(key,JSON.stringify(o))}catch(e){}return o[h]}
+function openHow(h){const v=HOWTO[h]||[],id=ytId(lang==='kz'&&v[1]?v[1]:v[0]);if(!id)return;if(location.pathname.indexOf('/vrach')<0&&howMark(h,'hw_opn')>=3)howMark(h,'hw_done');playYT(id,h)}
 function playYT(id,sec){if(!id)return;if(EVP==='app')ev('vid','how-'+sec);const scr=document.querySelector('.phone .scr');let o=document.getElementById('vov');if(o)o.remove();
   o=document.createElement('div');o.id='vov';o.className='vov pop';o.innerHTML='<div class="vbox"><div class="vfr"></div><button class="vx" aria-label="'+T('Закрыть','Жабу')+'"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>';
   scr.appendChild(o);const cls=()=>{o.remove();drawHow()};o.querySelector('.vx').onclick=cls;o.onclick=e=>{if(e.target===o)cls()};
-  const hv=HOWTO_V[sec];if(hv){const v=document.createElement('video');v.setAttribute('playsinline','');v.setAttribute('webkit-playsinline','');v.controls=true;v.preload='auto';v.poster=MB+'how/'+hv+'.jpg';v.src=MB+'how/'+hv+'.mp4';o.querySelector('.vfr').appendChild(v);v.play().catch(()=>{v.muted=true;v.play().catch(()=>{})});v.ontimeupdate=()=>{if(v.duration&&v.currentTime/v.duration>=.9&&!v._s){v._s=1;howMark(sec,'hw_seen')}};v.onended=cls;return}
+  const hv=HOWTO_V[sec];if(hv){const v=document.createElement('video');v.setAttribute('playsinline','');v.setAttribute('webkit-playsinline','');v.controls=true;v.preload='auto';v.poster=MB+'how/'+hv+'.jpg';v.src=MB+'how/'+hv+'.mp4';o.querySelector('.vfr').appendChild(v);v.play().catch(()=>{v.muted=true;v.play().catch(()=>{})});v.ontimeupdate=()=>{if(v.duration&&v.currentTime/v.duration>=.9&&!v._s){v._s=1;howMark(sec,'hw_done')}};v.onended=cls;return}
   const f=document.createElement('iframe');f.setAttribute('allow','autoplay; encrypted-media; picture-in-picture; fullscreen');f.setAttribute('allowfullscreen','');f.setAttribute('playsinline','');f.setAttribute('referrerpolicy','strict-origin-when-cross-origin');f.title=T('Видеоинструкция','Бейненұсқаулық');f.src='https://www.youtube.com/embed/'+id+'?autoplay=1&playsinline=1&rel=0&modestbranding=1&origin='+encodeURIComponent(location.origin);o.querySelector('.vfr').appendChild(f);
   o.querySelector('.vx').onclick=()=>o.remove();o.onclick=e=>{if(e.target===o)o.remove()}}
 function playVid(v){if(EVP==='app')ev('vid',v[0]);const scr=document.querySelector('.phone .scr');let o=document.getElementById('vov');if(o)o.remove();
