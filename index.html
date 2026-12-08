@@ -1656,7 +1656,7 @@ function drawVids(){const r=document.getElementById('vrow');
   r.querySelectorAll('.vc').forEach((c,i)=>{const n=L([VIDS[i][2],VIDS[i][3]]),q=n.split('|');if(VIDS[i][0])c.setAttribute('aria-label',n);else{c.setAttribute('aria-label',q.join(' '));c.insertAdjacentHTML('beforeend','<b>'+q[0]+(q[1]?'<br><i>'+q[1]+'</i>':'')+'</b>')}});
   r.querySelectorAll('button.vc').forEach(b=>b.onclick=()=>playVid(VIDS[+b.dataset.v]));typo(r);requestAnimationFrame(fitVids)}
 /* Видеоинструкции к разделам: вставьте ссылку YouTube (любую: youtu.be, shorts, watch?v=) – [RU, KZ]. Пустая KZ – покажется RU. Пустые обе – кнопки нет. */
-const HOWTO={today:['https://youtu.be/azrpg1SwX9Y',''],train:['https://youtu.be/azrpg1SwX9Y',''],cycle:['https://youtu.be/KwGlBw1tH0Q',''],read:['https://youtu.be/l_XIF0kO82Q',''],club:['','']};
+const HOWTO={today:['https://youtu.be/azrpg1SwX9Y',''],train:['https://youtu.be/azrpg1SwX9Y',''],cycle:['https://youtu.be/KwGlBw1tH0Q',''],read:['https://youtu.be/l_XIF0kO82Q',''],club:['https://youtu.be/s_XYXnwpCeE','']};
 /* карточка видео вверху раздела, пока его не посмотрели: [RU, RU акцент, KZ, KZ акцент, секунд] */
 const HOWTO_T={today:['Как пользоваться','приложением','Қосымшаны','қалай қолдану',10],train:['Как пользоваться','приложением','Қосымшаны','қалай қолдану',10],cycle:['Как вести','дневник цикла','Цикл күнделігін','қалай жүргізу',9],read:['Как задать','вопрос врачу','Дәрігерге','қалай сұрақ қою',7],club:['Как собирать','лепестки','Жапырақша','қалай жиналады',7]};
 const ytId=u=>{u=(u||'').trim();const m=u.match(/(?:youtu\.be\/|shorts\/|embed\/|[?&]v=)([\w-]{11})/);return m?m[1]:/^[\w-]{11}$/.test(u)?u:''};
