@@ -1449,7 +1449,7 @@ function drawVids(){const r=document.getElementById('vrow');
 /* Видеоинструкции к разделам: вставьте ссылку YouTube (любую: youtu.be, shorts, watch?v=) – [RU, KZ]. Пустая KZ – покажется RU. Пустые обе – кнопки нет. */
 const HOWTO={today:['https://youtu.be/azrpg1SwX9Y',''],train:['https://youtu.be/azrpg1SwX9Y',''],cycle:['https://youtu.be/KwGlBw1tH0Q',''],read:['',''],club:['','']};
 /* карточка видео вверху раздела, пока его не посмотрели: [RU, RU акцент, KZ, KZ акцент, секунд] */
-const HOWTO_T={today:['Как пользоваться','приложением','Қосымшаны','қалай қолдану',10],train:['Как пользоваться','приложением','Қосымшаны','қалай қолдану',10],cycle:['Как вести','дневник цикла','Цикл күнделігін','қалай жүргізу',9]};
+const HOWTO_T={today:['Как пользоваться','приложением','Қосымшаны','қалай қолдану',10],train:['Как пользоваться','приложением','Қосымшаны','қалай қолдану',10],cycle:['Как вести','дневник цикла','Цикл күнделігін','қалай жүргізу',9],read:['Как задать','вопрос врачу','Дәрігерге','қалай сұрақ қою',7]};
 const ytId=u=>{u=(u||'').trim();const m=u.match(/(?:youtu\.be\/|shorts\/|embed\/|[?&]v=)([\w-]{11})/);return m?m[1]:/^[\w-]{11}$/.test(u)?u:''};
 function drawHow(){let seen={};try{seen=JSON.parse(localStorage.getItem('hw_seen')||'{}')}catch(e){}
   document.querySelectorAll('.phone .as[data-s]').forEach(sec=>{const h=sec.dataset.s,v=HOWTO[h]||[],id=ytId(lang==='kz'&&v[1]?v[1]:v[0]),m=HOWTO_T[h]||HOWTO_T.today;let c=sec.querySelector('.howc');
