@@ -268,14 +268,15 @@ footer{padding-block:28px 40px;font-size:13px;color:var(--muted);display:flex;fl
 .cyc-bar i{display:block;height:100%;background:linear-gradient(90deg,#F2A6C9,#E46FA8);border-radius:6px}
 .tip{background:linear-gradient(140deg,#F2A6C9,#B794F6);color:#2B1450}
 .tip h4{color:#2B1450aa}
-.howc{position:relative;display:flex;align-items:center;gap:12px;width:100%;flex:none;min-height:76px;margin-bottom:10px;padding:12px 14px;border:0;border-radius:18px;overflow:hidden;cursor:pointer;background:linear-gradient(125deg,#6E4FC4 0%,#9A72D8 55%,#D38BC4 100%);font:inherit;text-align:left;color:#fff;box-shadow:0 10px 26px -14px #E59CC6}
+.howc{position:relative;display:flex;align-items:center;gap:12px;width:100%;flex:none;min-height:76px;padding:12px 14px;border:0;border-radius:18px;overflow:hidden;cursor:pointer;background:linear-gradient(125deg,#6E4FC4 0%,#9A72D8 55%,#D38BC4 100%);font:inherit;text-align:left;color:#fff;box-shadow:0 10px 26px -14px #E59CC6}
+#a-week{min-height:56px!important;flex:1 1 0}
 .howc[hidden]{display:none}
 .howc>svg{position:absolute;right:-18px;top:50%;width:120px;height:120px;transform:translateY(-50%);opacity:.55;pointer-events:none}
 .howc i{position:relative;flex:none;width:44px;height:44px;border-radius:50%;background:#fff;color:#7A55B8;display:flex;align-items:center;justify-content:center;animation:hwq 2s ease-in-out infinite}
 .howc i svg{width:20px;height:20px;display:block}
 @keyframes hwq{0%,100%{box-shadow:0 0 0 0 #ffffff90}50%{box-shadow:0 0 0 9px #ffffff00}}
 .howt{position:relative;display:flex;flex-direction:column;gap:3px;min-width:0}
-.howt b{font-size:17px;font-weight:800;line-height:1.15;letter-spacing:-.01em}
+.howt b{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:clamp(14px,4.3vw,17px);font-weight:800;line-height:1.15;letter-spacing:-.01em}
 .howt b em{font-style:normal;color:#FFD6EC}
 .howt small{font-size:11px;font-weight:600;color:#ffffffc0}
 .tip p{margin:0;font-size:12px;font-weight:600;line-height:1.4}
@@ -852,7 +853,7 @@ button.art{border:0;width:100%;text-align:left;color:inherit;font:inherit;cursor
           <div class="pring"><svg viewBox="0 0 100 100"><defs><linearGradient id="pg"><stop offset="0" stop-color="#F2A6C9"/><stop offset="1" stop-color="#C9B4F5"/></linearGradient></defs><circle class="bg" cx="50" cy="50" r="42"/><circle class="fg" id="a-ring" cx="50" cy="50" r="42" stroke-dasharray="263.9" stroke-dashoffset="263.9"/></svg><b class="pday"><span id="a-day">0</span><small>/21</small></b></div>
           <div class="kpis kp2"><div class="kpi"><i><svg viewBox="0 0 24 24"><defs><linearGradient id="kg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#C9B4F5"/><stop offset="1" stop-color="#F2A6C9"/></linearGradient></defs><path fill="url(#kg)" d="M12 22c-4.4 0-7.5-3-7.5-7.1 0-4 3.2-6.2 4-10.4 2.9 1.6 4 4.3 3.9 6.4 1.1-.7 1.9-1.8 2.2-3.3 2.3 1.8 4.9 4.6 4.9 7.5C19.5 19 16.4 22 12 22z"/><path fill="#3E2F5C" opacity=".45" d="M12 22c-1.8 0-3.1-1.3-3.1-3.1 0-1.9 1.6-2.9 3.1-4.8 1.5 1.9 3.1 2.9 3.1 4.8 0 1.8-1.3 3.1-3.1 3.1z"/></svg></i><b id="a-streak">0</b><span data-kz="күн қатарынан">дней подряд</span></div><div class="kpi"><i><svg viewBox="0 0 24 24"><circle cx="12" cy="13.2" r="7.6" fill="url(#kg)"/><path d="M8.9 13.4l2.2 2.2 4.2-4.6" fill="none" stroke="#3E2F5C" stroke-opacity=".45" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/></svg></i><b id="a-sets">0</b><span data-kz="жаттығу барлығы">подходов всего</span></div></div>
         </div>
-        <div class="acard"><h4 data-kz="Апта, минут">Неделя, минут</h4><div class="bars" id="a-bars"></div></div>
+        <div class="acard" id="a-week"><h4 data-kz="Апта, минут">Неделя, минут</h4><div class="bars" id="a-bars"></div></div>
         <div class="row2">
           <div class="acard mini"><h4 data-kz="Цикл">Цикл</h4><b id="a-cyc">–</b><small id="a-cyc2">отметьте месячные</small><div class="cyc-bar"><i id="a-cycbar" style="width:0"></i></div></div>
           <div class="acard mini"><h4 data-kz="Бүгін">Сегодня</h4><b id="a-today">0/2</b><small data-kz="жаттығу">подхода</small><button class="achip" data-go="train" data-kz="Бастау">Начать</button></div>
@@ -1660,7 +1661,7 @@ function drawVids(){const r=document.getElementById('vrow');
 const HOWTO={today:['https://youtu.be/azrpg1SwX9Y',''],train:['https://youtu.be/azrpg1SwX9Y',''],cycle:['https://youtu.be/KwGlBw1tH0Q',''],read:['https://youtu.be/l_XIF0kO82Q',''],club:['https://youtu.be/s_XYXnwpCeE','']};
 /* карточка видео вверху раздела, пока его не посмотрели: [RU, RU акцент, KZ, KZ акцент, секунд] */
 const HOWTO_V={today:'how-1',train:'how-1',cycle:'how-2',read:'how-3',club:'how-4'};
-const HOWTO_T={today:['Как пользоваться','приложением','Қосымшаны','қалай қолдану',10],train:['Как пользоваться','приложением','Қосымшаны','қалай қолдану',10],cycle:['Как вести','дневник цикла','Цикл күнделігін','қалай жүргізу',9],read:['Как задать','вопрос врачу','Дәрігерге','қалай сұрақ қою',7],club:['Как собирать','лепестки','Жапырақша','қалай жиналады',7]};
+const HOWTO_T={today:['Как начать','заниматься','Жаттығуды','қалай бастау',10],train:['Как начать','заниматься','Жаттығуды','қалай бастау',10],cycle:['Как вести','дневник цикла','Цикл күнделігін','қалай жүргізу',9],read:['Как задать','вопрос врачу','Дәрігерге','қалай сұрақ қою',7],club:['Как собирать','лепестки','Жапырақша','қалай жиналады',7]};
 const ytId=u=>{u=(u||'').trim();const m=u.match(/(?:youtu\.be\/|shorts\/|embed\/|[?&]v=)([\w-]{11})/);return m?m[1]:/^[\w-]{11}$/.test(u)?u:''};
 function drawHow(){let seen={};try{seen=JSON.parse(localStorage.getItem('hw_done')||'{}')}catch(e){}
   document.querySelectorAll('.phone .as[data-s]').forEach(sec=>{const h=sec.dataset.s,v=HOWTO[h]||[],id=ytId(lang==='kz'&&v[1]?v[1]:v[0]),m=HOWTO_T[h]||HOWTO_T.today;let c=sec.querySelector('.howc');
