@@ -95,21 +95,35 @@
 .khd{display:flex;align-items:center;gap:8px}
 .kcol{display:flex;flex-direction:column;gap:10px}
 .ksoon{color:var(--a-mut);font-size:12.5px;margin:0}
-/* кабинет без прокрутки: тело статистики забирает свободную высоту, последняя карточка тянется */
+/* кабинет-дашборд без прокрутки */
 #ks-body{flex:1 1 0;min-height:0;display:flex;flex-direction:column}#ks-body[hidden]{display:none}
-#ks-body>.kcol,#ks-body>.acard{flex:1 1 0;min-height:0}
-.kkpis{gap:6px}.kkpi{padding:8px 11px;border-radius:14px}.kkpi b{font-size:19px}.kkpi span{font-size:11px;line-height:1.25;display:block}
-.kkpis.k3{grid-template-columns:repeat(3,minmax(0,1fr))}
-.kfill{flex:1 1 0;min-height:180px!important;align-items:stretch!important}
-.kfill>.ksw{margin:0;width:100%;box-sizing:border-box;grid-template-columns:repeat(auto-fit,minmax(0,1fr))!important}.kfill .ksw .ksw{margin-top:2px}
-.kfill>.ksw button{padding:6px 2px}
-.kbars.kgrow{flex:1 1 0;min-height:70px;height:auto;container-type:size}.kbars.kgrow>div{height:100cqh}
-.kfill .klg{flex:none}
-.kfill .kfun{flex:1 1 0;min-height:0}.kfill .kfun .s{flex:1 1 0;min-height:24px;max-height:46px;align-items:center;padding:0 12px}
-.kfill>.kdon{margin:auto 0;grid-template-columns:132px minmax(0,1fr)}.kfill>.kdon .d{width:132px;height:132px}.kfill>.kdon .d::before{inset:20px}
-@media (max-width:360px){.kfill .ksw button{font-size:10.5px}.kfill>.kdon{grid-template-columns:104px minmax(0,1fr)}.kfill>.kdon .d{width:104px;height:104px}.kfill>.kdon .d::before{inset:16px}}
-@media (max-height:600px){.kfill{min-height:150px!important}.kkpi{padding:6px 10px}.kkpi b{font-size:17px}}
-
+#ks-body>.acard{flex:none}
+.kdash{flex:1 1 0;min-height:0;display:flex;flex-direction:column;gap:8px}
+.kdash .acard{align-items:stretch;gap:8px;padding:11px 12px;flex:none}
+.kdash h4{display:flex;align-items:baseline;gap:8px;font-size:13px;color:var(--a-ink)}
+.kdash .ktip{min-height:0;font-size:11.5px;color:var(--a-acc);margin-left:auto;font-weight:700}
+.krow{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;flex:none}.krow>.acard{min-width:0}
+.krow.k3{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}.kdash .krow.k3 .kkpi b{font-size:22px}
+.krow.k4{grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+.kkpi{padding:9px 8px;border-radius:14px;min-width:0}.kkpi b{font-size:18px;white-space:nowrap}.kkpi span{display:block;font-size:10.5px;line-height:1.25;color:var(--a-mut)}
+.kdash .kg{flex:1 1 0;min-height:150px}
+.kdash .krow.kgr{flex:1 1 auto;min-height:0}
+.kbig{flex-wrap:wrap}.kbig b{font-size:32px}
+.kbars.kgrow{flex:1 1 0;min-height:60px;height:auto;container-type:size}.kbars.kgrow>div{height:100cqh}
+.klg{flex-wrap:wrap;gap:4px 12px}.klg .r{margin-left:auto}
+.kdash .khb{gap:7px}.kdash .khb .r{font-size:12px}.kdash .khb .r span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.kdash .khb .r i{height:6px}
+.kdash .kfun{gap:5px}.kdash .kfun .s{padding:7px 11px;font-size:12.5px}
+.ksplit .bar{display:flex;gap:3px;height:12px;border-radius:99px;overflow:hidden}.ksplit .bar i{min-width:4px}
+.ksplit .lg{display:flex;flex-wrap:wrap;gap:4px 14px;margin-top:8px;font-size:12px;color:var(--a-ink)}.ksplit .lg i{display:inline-block;width:9px;height:9px;border-radius:3px;margin-right:5px}.ksplit .lg b{color:var(--a-mut);font-weight:600}
+/* второстепенные блоки – только когда есть место */
+.kdash .kf,.kdash .krow.kgr{flex:1 1 auto;min-height:0}
+.kdash .kf>.khb,.kdash .krow.kgr .khb{flex:1 1 auto;justify-content:space-between;max-height:calc(var(--n,5)*50px)}
+.kdash .kf>.kfun{flex:1 1 auto;max-height:270px}.kdash .kf>.kfun .s{flex:1 1 auto;max-height:48px;align-items:center}
+.kdash .kf .khb .r,.kdash .krow.kgr .khb .r{font-size:13px}.kdash .kf .khb .r i,.kdash .krow.kgr .khb .r i{height:8px}
+@media (max-height:780px){.kdash .kopt{display:none}}
+@media (max-height:600px){.kdash .krow.k3{display:none}.kdash{gap:6px}.kdash .acard{padding:8px 10px;gap:5px}.kdash .kfun .s{padding:4px 10px}.kdash .kdon{grid-template-columns:84px minmax(0,1fr)}.kdash .kdon .d{width:84px;height:84px}.kdash .kdon .d::before{inset:13px}.kdash .khb{gap:4px}.kdash .kg{min-height:110px}.kkpi b{font-size:16px}}
+/* период – лёгкие чипы, не путать с вкладками */
+#ks-per{background:none;padding:0;gap:6px}#ks-per button{padding:6px 2px;border-radius:99px;box-shadow:inset 0 0 0 1.5px var(--a-soft)}#ks-per button.on{background:color-mix(in srgb,var(--a-acc) 22%,transparent);color:var(--a-ink);box-shadow:inset 0 0 0 1.5px var(--a-acc)}
 </style>
 <!--KAB-SCRIPT-->
 <script>
@@ -181,12 +195,12 @@ const don=(o,lbl,f)=>{let t=ents(o,6);const all=sum(o);if(!all)return empty;cons
 /* столбики с подсказкой по нажатию */
 function tapBars(el,tipEl,tips){el.querySelectorAll('.kbars>div').forEach((d,i)=>d.onclick=()=>{el.querySelectorAll('.kbars>div').forEach(x=>x.classList.toggle('sel',x===d));tipEl.textContent=tips[i]})}
 const sw=(id,opts,cur)=>'<div class="kseg ksw" style="grid-template-columns:repeat('+opts.length+',auto)" data-sw="'+id+'">'+opts.map(([k,n])=>'<button data-k="'+k+'" class="'+(k===cur?'on':'')+'">'+n+'</button>').join('')+'</div>';
-let sv='o',R=null,ov='d',au='s',bh='sec',mt='art',qs='w';
+let sv='o',R=null;
 document.querySelectorAll('#ks-tabs button').forEach(b=>b.onclick=()=>{sv=b.dataset.v;kst();document.querySelectorAll('#ks-tabs button').forEach(x=>x.classList.toggle('on',x===b));render();$('ks-body').parentElement.scrollTop=0});
 let pf='',pt='',cal=false;
 /* выбранный период и вкладки кабинета переживают обновление страницы */
-const kst=()=>{try{localStorage.setItem('kst',JSON.stringify({vd,pf,pt,sv,tab,ov,au,bh,mt,qs}))}catch(e){}};
-try{const o=JSON.parse(localStorage.getItem('kst')||'null');if(o){if([1,7,30,90].includes(o.vd))vd=o.vd;if(/^\d{4}-\d\d-\d\d$/.test(o.pf||'')&&/^\d{4}-\d\d-\d\d$/.test(o.pt||'')){pf=o.pf;pt=o.pt}if(['o','a','b','q'].includes(o.sv))sv=o.sv;if(TABS.some(t=>t[0]===o.tab))tab=o.tab;const ok=(v,l)=>l.includes(v);if(ok(o.ov,['d','f']))ov=o.ov;if(ok(o.au,['s','g','c','d']))au=o.au;if(ok(o.bh,['sec','ex','mt']))bh=o.bh;if(ok(o.mt,['art','vid','test']))mt=o.mt;if(ok(o.qs,['w','s','p']))qs=o.qs}}catch(e){}
+const kst=()=>{try{localStorage.setItem('kst',JSON.stringify({vd,pf,pt,sv,tab}))}catch(e){}};
+try{const o=JSON.parse(localStorage.getItem('kst')||'null');if(o){if([1,7,30,90].includes(o.vd))vd=o.vd;if(/^\d{4}-\d\d-\d\d$/.test(o.pf||'')&&/^\d{4}-\d\d-\d\d$/.test(o.pt||'')){pf=o.pf;pt=o.pt}if(['o','a','b','q'].includes(o.sv))sv=o.sv;if(TABS.some(t=>t[0]===o.tab))tab=o.tab;}}catch(e){}
 document.querySelectorAll('#ks-tabs button').forEach(x=>x.classList.toggle('on',x.dataset.v===sv));const today=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
 const fd=x=>x.slice(8)+'.'+x.slice(5,7);
 function per(){const P=[[1,'Сегодня'],[7,'7 дн'],[30,'30 дн'],[90,'90 дн'],[0,'Даты']];const cur=pf||cal?0:vd;
@@ -196,41 +210,47 @@ function per(){const P=[[1,'Сегодня'],[7,'7 дн'],[30,'30 дн'],[90,'90
   $('ks-sub').textContent=sv==='q'?'анонимные вопросы врачу':pf?(pf===pt?fd(pf):fd(pf)+' – '+fd(pt)):vd===1?'за сегодня':'за '+vd+' дней'}
 $('ks-go').onclick=()=>{const a=$('ks-from').value,b=$('ks-to').value||a;if(!a)return;pf=a<=b?a:b;pt=a<=b?b:a;cal=false;kst();visits()};
 function qstats(){if(sv==='q')render()}
-/* без прокрутки: сверху короткие цифры, ниже одна карточка на всю свободную высоту, внутри – переключатель разделов */
-const fill=(opts,cur,id,body)=>'<div class="acard kfill">'+(opts.length>1?sw(id,opts,cur):'<div class="khd"><h4>'+opts[0][1]+'</h4></div>')+body+'</div>';
-const bars=(cls,id,cols)=>'<div class="ktip" id="'+id+'-tip">Нажмите на столбик</div><div class="kbars kgrow '+cls+'" id="'+id+'">'+cols+'</div>';
+/* дашборд без прокрутки: несколько блоков разного размера; график тянется по свободной высоте (с потолком), второстепенные блоки прячутся на низких экранах */
+const CITY={Almaty:'Алматы',Astana:'Астана','Nur-Sultan':'Астана',Shymkent:'Шымкент',Karaganda:'Караганда',Aktobe:'Актобе',Taraz:'Тараз',Pavlodar:'Павлодар','Ust-Kamenogorsk':'Усть-Каменогорск',Semey:'Семей',Atyrau:'Атырау',Kostanay:'Костанай',Kyzylorda:'Кызылорда',Uralsk:'Уральск',Oral:'Уральск',Petropavl:'Петропавловск',Aktau:'Актау',Temirtau:'Темиртау',Turkestan:'Туркестан',Taldykorgan:'Талдыкорган',Ekibastuz:'Экибастуз',Kaskelen:'Каскелен',Talgar:'Талгар',Konaev:'Конаев',Moscow:'Москва','Saint Petersburg':'Санкт-Петербург',Tashkent:'Ташкент',Bishkek:'Бишкек',Novosibirsk:'Новосибирск',Omsk:'Омск'};
+const city=c=>{const n=c.replace(/^[A-Z]{2} /,'');return CITY[n]||n};
+const SRCN={ig:'instagram',insta:'instagram',instagram_stories:'instagram',instagram_reels:'instagram',fb:'facebook',an:'facebook',msg:'facebook',messenger:'facebook',th:'threads',wa:'whatsapp',tg:'telegram',gads:'google',adwords:'google'};
+const normSrc=o=>{const r={};for(const[k,v]of Object.entries(o||{})){const n=SRCN[k]||(k.startsWith('instagram')?'instagram':k.startsWith('facebook')?'facebook':k);r[n]=(r[n]||0)+v}return r};
+const kc=(h,b,cls)=>'<div class="acard kc'+(cls?' '+cls:'')+'">'+(h?'<h4>'+h+'</h4>':'')+b+'</div>';
+const row=(a,cls)=>'<div class="krow'+(cls?' '+cls:'')+'">'+a+'</div>';
+const top=(o,n,f)=>{const t=ents(o,n);if(!t.length)return empty;const m=t[0][1];return '<div class="khb" style="--n:'+t.length+'">'+t.map(([k,v])=>'<div class="r"><span>'+esc(f?f(k):nm(k))+'</span><b>'+v+'</b><i style="--w:'+Math.max(3,Math.round(v/m*100))+'%"></i></div>').join('')+'</div>'};
+/* доли одной полосой: устройства, откуда вопросы */
+const split=(o,f)=>{const t=ents(o,4),all=sum(o);if(!all)return empty;return '<div class="ksplit"><div class="bar">'+t.map(([k,v],i)=>'<i style="flex:'+v+';background:'+COL[i%COL.length]+'"></i>').join('')+'</div><div class="lg">'+t.map(([k,v],i)=>'<span><i style="background:'+COL[i%COL.length]+'"></i>'+esc(f?f(k):nm(k))+' <b>'+Math.round(v/all*100)+'%</b></span>').join('')+'</div></div>'};
 function qview(){const n=items.length,wait=items.filter(x=>x.status==='new'||x.status==='draft').length,done=items.filter(x=>grp(x)==='answered');
   const rt=done.filter(x=>x.ut).map(x=>(x.ut-x.ts)/864e5),avg=rt.length?rt.reduce((a,b)=>a+b,0)/rt.length:null;
   const now=new Date();now.setHours(0,0,0,0);const mon=new Date(now);mon.setDate(now.getDate()-((now.getDay()+6)%7));const wk=[];
   for(let i=7;i>=0;i--){const s=new Date(mon);s.setDate(mon.getDate()-7*i);const e=new Date(s);e.setDate(s.getDate()+7);wk.push({s,c:items.filter(x=>x.ts>=s&&x.ts<e).length})}
   const mx=Math.max(1,...wk.map(w=>w.c)),dd=d=>String(d.getDate()).padStart(2,'0')+'.'+String(d.getMonth()+1).padStart(2,'0');
-  const B=qs==='w'?bars('','kq-b',wk.map(w=>'<div><b>'+w.c+'</b><i style="height:'+Math.round(w.c/mx*100)+'%"></i><em>'+dd(w.s)+'</em></div>').join(''))
-   :qs==='s'?don({app:items.filter(x=>x.src==='app').length,site:items.filter(x=>x.src!=='app').length},'вопросов',k=>k==='app'?'Из «Тонуса»':'С сайта')
-   :hb({a:done.filter(x=>!inApp(x)&&!onSite(x)).length,b:items.filter(inApp).length,c:items.filter(onSite).length,d:items.filter(x=>x.status==='hidden').length},k=>({a:'Только автору',b:'В приложении',c:'На сайте',d:'Скрыто'})[k]);
-  const h='<div class="kkpis">'+kp([[n,'вопросов всего'],[wait,'ждут ответа'],[done.length,'отвечено'],[avg===null?'–':(avg<1?'< 1':Math.round(avg))+' дн.','среднее время ответа']])+'</div>'
-   +fill([['w','По неделям'],['s','Откуда'],['p','Где ответы']],qs,'qs',B);
-  $('ks-body').innerHTML='<div class="kcol">'+h+'</div>';const b=$('kq-b');if(b)tapBars(b.parentElement,$('kq-b-tip'),wk.map(w=>'Неделя с '+dd(w.s)+': '+w.c+' вопр.'));swOn()}
-function swOn(){$('ks-body').querySelectorAll('[data-sw]').forEach(w=>w.querySelectorAll('button').forEach(b=>b.onclick=()=>{const k=b.dataset.k,s=w.dataset.sw;if(s==='qs')qs=k;else if(s==='ov')ov=k;else if(s==='au')au=k;else if(s==='bh')bh=k;else if(s==='mt')mt=k;kst();render()}))}
+  const h=row(kp([[n,'вопросов всего'],[wait,'ждут ответа'],[done.length,'отвечено'],[avg===null?'–':(avg<1?'< 1':Math.round(avg))+' дн.','время ответа']]),'k4')
+   +kc('По неделям <span class="ktip" id="kq-tip"></span>','<div class="kbars kgrow" id="kq-b">'+wk.map(w=>'<div><b>'+w.c+'</b><i style="height:'+Math.round(w.c/mx*100)+'%"></i><em>'+dd(w.s)+'</em></div>').join('')+'</div>','kg')
+   +kc('Откуда вопросы',split({app:items.filter(x=>x.src==='app').length,site:items.filter(x=>x.src!=='app').length},k=>k==='app'?'из «Тонуса»':'с сайта'))
+   +kc('Где показаны ответы',top({a:done.filter(x=>!inApp(x)&&!onSite(x)).length,b:items.filter(inApp).length,c:items.filter(onSite).length,d:items.filter(x=>x.status==='hidden').length},4,k=>({a:'Только автору',b:'В приложении',c:'На сайте',d:'Скрыто'})[k]),'kopt kf');
+  $('ks-body').innerHTML='<div class="kdash">'+h+'</div>';const b=$('kq-b');if(b)tapBars(b.parentElement,$('kq-tip'),wk.map(w=>'неделя с '+dd(w.s)+': '+w.c))}
 function render(){per();if(sv==='q')return qview();const box=$('ks-body');const r=R;
   if(!r){box.innerHTML=card('','<p class="ksoon">Загружаю…</p>');return}
   if(r.err){box.innerHTML=card('',r.err);return}
   const S=r.sum,D=S.d||{},sec=D['sec:app']||0,ss=D['sess:app']||0,avg=ss?Math.round(sec/ss/60*10)/10:0,wa=(D['wa:site']||0)+(D['wa:app']||0),tests=sum(S.test);
-  let h='';
-  if(sv==='o'){const mx=Math.max(1,...r.per.map(x=>x.us+x.ua)),step=r.per.length>14?Math.ceil(r.per.length/7):1,dd=x=>x.d.slice(8)+'.'+x.d.slice(5,7);
-    const f0=r.uniq.all||0,fr=v=>f0?Math.max(4,Math.round(v/f0*100)):0,pc=v=>f0?Math.round(v/f0*100)+'%':'';
-    const days=r.per.length>1,o=days?ov:'f';
-    const fun='<div class="kfun">'+[['Зашли на сайт или в «Тонус»',f0],['Открыли «Тонус»',r.uniq.app||0],['Прошли тест',tests],['Установили на экран',r.uniq.pwa||0],['Написали в WhatsApp',wa]].map(([t,v])=>'<div class="s" style="--w:'+fr(v)+'%"><span>'+t+'</span><span><b>'+v+'</b><em>'+pc(v)+'</em></span></div>').join('')+'</div>';
-    const B=o==='d'?bars('two','ko-b',r.per.map((x,i)=>'<div><div class="pair"><i class="s" style="height:'+Math.round(x.us/mx*100)+'%"></i><i style="height:'+Math.round(x.ua/mx*100)+'%"></i></div><em>'+(i%step===0?dd(x):'&nbsp;')+'</em></div>').join(''))
-      +'<div class="klg"><span><i style="background:#C9B4F5"></i>сайт</span><span><i style="background:linear-gradient(#F2A6C9,#9B7BE0)"></i>«Тонус»</span></div>':fun;
-    h='<div class="kkpis k3">'+kp([[f0,'человек зашли'],[r.uniq.site||0,'на сайте'],[r.uniq.app||0,'в «Тонусе»'],[(D['view:site']||0)+(D['view:app']||0),'просмотров'],[r.uniq.pwa||0,'установили'],[wa,'нажали WhatsApp']])+'</div>'
-     +fill(days?[['d','По дням'],['f','Путь пациентки']]:[['f','Путь пациентки']],o,'ov',B);
-    box.innerHTML='<div class="kcol">'+h+'</div>';if($('ko-b'))tapBars($('ko-b').parentElement,$('ko-b-tip'),r.per.map(x=>dd(x)+': сайт '+x.us+', «Тонус» '+x.ua));swOn();return}
-  if(sv==='a'){const B=au==='s'?don(S.src,'заходов'):au==='g'?hb(S.g):au==='c'?hb(S.c,c=>c.replace(/^[A-Z]{2} /,'')):don(S.dv,'заходов');
-    h=fill([['s','Откуда'],['g','Страны'],['c','Города'],['d','Устройства']],au,'au',B)}
-  if(sv==='b'){const B=bh==='sec'?hb(S.sec):bh==='ex'?hb(S.ex):sw('mt',[['art','Статьи'],['vid','Видео'],['test','Тест']],mt)+(mt==='test'?don(S.test,'тестов'):hb(mt==='art'?S.art:S.vid));
-    h='<div class="kkpis">'+kp([[sum(S.ex),'подходов сделано'],[avg?String(avg).replace('.',',')+' мин':'–','в среднем за заход'],[sum(S.art),'статей открыли'],[tests,'прошли тест']])+'</div>'
-     +fill([['sec','Разделы'],['ex','Упражнения'],['mt','Материалы']],bh,'bh',B)}
-  box.innerHTML='<div class="kcol">'+h+'</div>';swOn()}
+  const mins=avg?String(avg).replace('.',',')+' мин':'–';let h='';
+  if(sv==='o'){const mx=Math.max(1,...r.per.map(x=>Math.max(x.us,x.ua))),step=r.per.length>14?Math.ceil(r.per.length/6):1,dd=x=>x.d.slice(8)+'.'+x.d.slice(5,7);
+    const f0=r.uniq.all||0,fr=v=>f0?Math.max(3,Math.round(v/f0*100)):0,pc=v=>f0?Math.round(v/f0*100)+'%':'';
+    const per=pf?(pf===pt?fd(pf):'с '+fd(pf)+' по '+fd(pt)):vd===1?'сегодня':'за '+vd+' дней';
+    const chart=r.per.length>1?'<div class="kbars two kgrow" id="ko-b">'+r.per.map((x,i)=>'<div><div class="pair"><i class="s" style="height:'+Math.round(x.us/mx*100)+'%"></i><i style="height:'+Math.round(x.ua/mx*100)+'%"></i></div><em>'+(i%step===0?dd(x):'&nbsp;')+'</em></div>').join('')+'</div>'
+      :split({s:r.uniq.site||0,a:r.uniq.app||0},k=>k==='s'?'сайт':'«Тонус»');
+    h=kc('','<div class="kbig"><b>'+f0+'</b><span>человек зашли '+per+'</span><span class="ktip" id="ko-tip"></span></div>'+chart+(r.per.length>1?'<div class="klg"><span><i style="background:#C9B4F5"></i>сайт '+(r.uniq.site||0)+'</span><span><i style="background:linear-gradient(#F2A6C9,#9B7BE0)"></i>«Тонус» '+(r.uniq.app||0)+'</span><span class="r">просмотров '+((D['view:site']||0)+(D['view:app']||0))+'</span></div>':''),r.per.length>1?'kg':'')
+     +(r.per.length>1?'':row(kp([[r.uniq.site||0,'на сайте'],[r.uniq.app||0,'в «Тонусе»'],[(D['view:site']||0)+(D['view:app']||0),'просмотров']]),'k3'))
+     +kc('Путь пациентки','<div class="kfun">'+[['Зашли',f0],['Открыли «Тонус»',r.uniq.app||0],['Прошли тест',tests],['Установили на экран',r.uniq.pwa||0],['Написали в WhatsApp',wa]].map(([t,v])=>'<div class="s" style="--w:'+fr(v)+'%"><span>'+t+'</span><span><b>'+v+'</b><em>'+pc(v)+'</em></span></div>').join('')+'</div>',r.per.length>1?'':'kf');
+    box.innerHTML='<div class="kdash">'+h+'</div>';if($('ko-b'))tapBars($('ko-b').parentElement,$('ko-tip'),r.per.map(x=>dd(x)+': сайт '+x.us+', «Тонус» '+x.ua));return}
+  if(sv==='a'){h=kc('Откуда пришли',don(normSrc(S.src),'заходов'))
+     +row(kc('Страны',top(S.g,5))+kc('Города',top(S.c,5,city)),'kgr')
+     +kc('Устройства',split(S.dv))}
+  if(sv==='b'){h=row(kp([[sum(S.ex),'подходов'],[mins,'за заход'],[sum(S.art),'статей'],[tests,'тестов']]),'k4')
+     +row(kc('Разделы',top(S.sec,5))+kc('Упражнения',top(S.ex,5)),'kgr')
+     +row(kc('Статьи',top(S.art,3))+kc('Результат теста',top(S.test,3)),'kopt')}
+  box.innerHTML='<div class="kdash">'+h+'</div>'}
 async function visits(){R=null;render();
   const r=await fetch('/api/stats',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(pf?{key,from:pf,to:pt}:{key,days:vd})}).then(r=>r.json()).catch(()=>null);
   if(!r||!r.ok)R={err:'<p class="ksoon">Нет связи. Потяните экран вниз, чтобы обновить</p>'};
