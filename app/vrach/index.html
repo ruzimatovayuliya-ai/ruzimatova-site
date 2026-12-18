@@ -450,6 +450,31 @@ a.badge:hover{box-shadow:0 14px 34px -10px #5E3FA366}
 .ol{flex:none;width:30px;height:30px;border-radius:10px;background:var(--rose-soft);color:#7A55B8;font-weight:800;font-size:13px;display:flex;align-items:center;justify-content:center;transition:background .2s,color .2s}
 .opt:hover .ol{background:var(--grad);color:#fff}
 @media (max-width:700px){.qwrap{grid-template-columns:1fr;min-height:0}.qside{flex-direction:row;align-items:center;gap:12px;padding:16px 20px}.qn{font-size:34px}.qn small{font-size:15px}.qdots{margin:0 0 0 auto}.qdots i{width:12px}.qanon,.qpet{display:none}.qlab{display:none}.qmain{padding:22px 20px}.qmain h3{font-size:19px}}
+.rside .qn{font-size:72px}.rdeg{font-weight:700;font-size:17px;position:relative}
+.rscale{display:flex;gap:6px;margin-top:12px;position:relative}.rscale i{width:30px;height:6px;border-radius:3px;background:#ffffff44}.rscale i.on{background:#fff;animation:rfill .5s var(--d) ease both}
+@keyframes rfill{from{transform:scaleX(0);transform-origin:left}to{transform:none}}
+.rmain h3{font-size:26px;margin:0}.rtxt{margin:6px 0 0;color:var(--muted);font-size:16px;line-height:1.45}
+.rnext{margin:22px 0 10px;font-size:13px;font-weight:700;color:#7A55B8}
+.rstep{position:relative;display:flex;align-items:center;gap:14px;text-decoration:none;color:#2E2538;border-radius:22px;padding:14px 16px 14px 14px;transition:transform .2s,box-shadow .2s}
+.rstep:hover{transform:translateY(-2px)}
+.rnum{position:absolute;left:-9px;top:-9px;width:24px;height:24px;border-radius:50%;background:#2E2538;color:#fff;font-size:12px;font-weight:800;display:flex;align-items:center;justify-content:center;box-shadow:0 0 0 3px #fff}
+.rt{display:flex;flex-direction:column;gap:2px;min-width:0;flex:1}.rt b{font-size:16px;line-height:1.25}.rt span{font-size:13.5px;line-height:1.35;color:#786C86}
+.rapp{background:var(--rose-soft);border:1.5px solid #E3D3F2;box-shadow:0 14px 30px -20px #8F6BDA}
+.ricon{flex:none;width:52px;height:52px;border-radius:14px;box-shadow:0 6px 14px -6px #8F6BDA}
+.rgo{flex:none;display:inline-flex;align-items:center;gap:6px;background:var(--grad);color:#fff;font-weight:700;font-size:15px;border-radius:999px;padding:11px 16px 11px 18px;box-shadow:0 10px 22px -10px #9B6FD0}
+.rgo svg{width:18px;height:18px;animation:rnudge 1.6s ease-in-out infinite}
+@keyframes rnudge{50%{transform:translateX(4px)}}
+.rwa{margin-top:16px;background:#25D366;color:#fff;box-shadow:0 14px 28px -14px #128C7E}
+.rwa .rt span{color:#ffffffe6}.rwa .rnum{background:#128C7E}
+.rwai{position:relative;flex:none;width:52px;height:52px;border-radius:50%;background:#ffffff26;display:flex;align-items:center;justify-content:center}
+.rwai svg{width:30px;height:30px}
+.rwai::after{content:"";position:absolute;inset:0;border-radius:50%;border:2px solid #fff;animation:rring 2s ease-out infinite}
+@keyframes rring{0%{transform:scale(1);opacity:.8}80%,100%{transform:scale(1.45);opacity:0}}
+.rwrap .mbr{display:none}
+.rfoot{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:18px;flex-wrap:wrap}.rfoot .back{margin:0}
+@media (max-width:700px){.rwrap .mbr{display:inline}.rside .qn{font-size:40px}.rdeg{font-size:15px}.rscale{margin:0 0 0 auto}.rscale i{width:18px}.rmain h3{font-size:21px}.rtxt{font-size:15px}.rnext{margin-top:18px}
+ .rapp{flex-wrap:wrap}.rapp .rgo{width:100%;justify-content:center;padding:13px}.rt b{font-size:15.5px}.ricon,.rwai{width:46px;height:46px}.rwai svg{width:27px;height:27px}}
+@media (prefers-reduced-motion:reduce){.rgo svg,.rwai::after,.rscale i.on{animation:none}}
 
 @media (min-width:821px){#trainer .phone{justify-self:end}.hero-photo.pop{justify-self:end}}
 
@@ -1014,6 +1039,9 @@ function evSrc(){try{const q=new URLSearchParams(location.search),u=(q.get('utm_
   const m=[['instagram','instagram'],['facebook','facebook'],['fb.','facebook'],['google','google'],['yandex','yandex'],['whatsapp','whatsapp'],['wa.me','whatsapp'],['t.me','telegram'],['telegram','telegram'],['tiktok','tiktok'],['2gis','2gis']].find(([k])=>r.indexOf(k)>-1);return m?m[1]:'other'}catch(e){return 'direct'}}
 addEventListener('load',()=>ev('view',evSrc()));
 document.addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('a[href*="wa.me"]');if(a)ev('wa',a.id||'')},true);
+/* переходы с сайта в «Тонус»: test – кнопка на экране результата теста, остальное – по месту кнопки */
+document.addEventListener('click',e=>{if(EVP!=='site')return;const a=e.target.closest&&e.target.closest('a[href^="/app"]');if(!a)return;
+  ev('go',a.closest('#quiz')?'test':a.id==='fab'?'fab':a.closest('header,nav')?'menu':a.closest('#trainer')?'trainer':a.closest('.herosec')?'hero':'other')},true);
 /* PostHog: карта кликов, записи сессий и воронки. Анонимно, без профилей; текст вопросов и ответов в записях скрыт */
 !function(t,e){var o,n,p,r;e.__SV||(window.posthog=e,e._i=[],e.init=function(i,s,a){function g(t,e){var o=e.split(".");2==o.length&&(t=t[o[0]],e=o[1]),t[e]=function(){t.push([e].concat(Array.prototype.slice.call(arguments,0)))}}(p=t.createElement("script")).type="text/javascript",p.crossOrigin="anonymous",p.async=!0,p.src=s.api_host.replace(".i.posthog.com","-assets.i.posthog.com")+"/static/array.js",(r=t.getElementsByTagName("script")[0]).parentNode.insertBefore(p,r);var u=e;for(void 0!==a?u=e[a]=[]:a="posthog",u.people=u.people||[],u.toString=function(t){var e="posthog";return"posthog"!==a&&(e+="."+a),t||(e+=" (stub)"),e},u.people.toString=function(){return u.toString(1)+".people (stub)"},o="capture identify alias people.set people.set_once set_config register register_once unregister opt_out_capturing has_opted_out_capturing opt_in_capturing reset".split(" "),n=0;n<o.length;n++)g(u,o[n]);e._i.push([i,s,a])},e.__SV=1)}(document,window.posthog||[]);
 try{if(!window.TEAM&&navigator.onLine!==false)posthog.init('phc_pvc9NPFNBzuzaRqJJh6KHM3iPxUrCxvWdac9sBE5KWHc',{api_host:'https://us.i.posthog.com',person_profiles:'identified_only',persistence:'localStorage',
@@ -1979,7 +2007,7 @@ function render(){per();if(sv==='q')return qview();const box=$('ks-body');const 
       :split({s:r.uniq.site||0,a:r.uniq.app||0},k=>k==='s'?'сайт':'«Тонус»');
     h=kc('','<div class="kbig"><b>'+f0+'</b><span>человек зашли '+per+'</span><span class="ktip" id="ko-tip"></span></div>'+chart+(r.per.length>1?'<div class="klg"><span><i style="background:#C9B4F5"></i>сайт '+(r.uniq.site||0)+'</span><span><i style="background:linear-gradient(#F2A6C9,#9B7BE0)"></i>«Тонус» '+(r.uniq.app||0)+'</span><span class="r">просмотров '+((D['view:site']||0)+(D['view:app']||0))+'</span></div>':''),r.per.length>1?'kg':'')
      +row(kp(r.per.length>1?[[r.uniq.site||0,'на сайте','site'],[r.uniq.app||0,'в «Тонусе»','app'],[wa,'в WhatsApp','wa']]:[[r.uniq.site||0,'на сайте','site'],[r.uniq.app||0,'в «Тонусе»','app'],[(D['view:site']||0)+(D['view:app']||0),'просмотров','eye']]),r.per.length>1?'k3 kopt':'k3')
-     +kc('Путь пациентки','<div class="kfun">'+[['Зашли',f0,'user'],['Открыли «Тонус»',r.uniq.app||0,'app'],['Прошли тест',tests,'test'],['Установили на экран',r.uniq.pwa||0,'phone'],['Написали в WhatsApp',wa,'wa']].map(([t,v,ic],i)=>'<div class="s" style="--w:'+fr(v)+'%;--i:'+i+'"><span>'+ki(ic)+t+'</span><span><b>'+v+'</b><em>'+pc(v)+'</em></span></div>').join('')+'</div>',r.per.length>1?'':'kf');
+     +kc('Путь пациентки','<div class="kfun">'+[['Зашли',f0,'user'],['Прошли тест',tests,'test'],['Из теста в «Тонус»',r.uniq.goTest||0,'app',tests?Math.round((r.uniq.goTest||0)/tests*100)+'% теста':''],['Открыли «Тонус» всего',r.uniq.app||0,'app'],['Установили на экран',r.uniq.pwa||0,'phone'],['Написали в WhatsApp',wa,'wa']].map(([t,v,ic,p],i)=>'<div class="s" style="--w:'+fr(v)+'%;--i:'+i+'"><span>'+ki(ic)+t+'</span><span><b>'+v+'</b><em>'+(p===undefined?pc(v):p)+'</em></span></div>').join('')+'</div>',r.per.length>1?'':'kf');
     box.innerHTML='<div class="kdash">'+h+'</div>';if($('ko-b'))tapBars($('ko-b').parentElement,$('ko-tip'),r.per.map(x=>dd(x)+': сайт '+x.us+', «Тонус» '+x.ua));anim(box);return}
   if(sv==='a'){h=kc('Откуда пришли',don(normSrc(S.src),'заходов'))
      +row(kc('Страны',top(S.g,5,country))+kc('Города',top(S.c,5,city)),'kgr')

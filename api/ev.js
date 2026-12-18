@@ -1,6 +1,6 @@
 // Приём событий посещения: просмотр, время, разделы, упражнения, статьи, видео, тест. Город и страна – из заголовков Vercel, IP не хранится.
 import { statsReady, redis, day } from './_stats.js';
-const T = new Set(['view', 'time', 'sec', 'ex', 'art', 'vid', 'test', 'wa']);
+const T = new Set(['view', 'time', 'sec', 'ex', 'art', 'vid', 'test', 'wa', 'go']);
 export default async function handler(req, res) {
   res.setHeader('Cache-Control', 'no-store');
   if (req.method !== 'POST' || !statsReady()) return res.status(204).end();
@@ -25,6 +25,10 @@ export default async function handler(req, res) {
     const n = Math.min(3600, Math.max(0, parseInt(b.x, 10) || 0));
     if (n) cmds.push(['HINCRBY', 'd:' + d, 'sec:' + p, n], ['HINCRBY', 'd:' + d, 'sess:' + p, 1]);
   } else if (t === 'wa') cmds.push(['HINCRBY', 'd:' + d, 'wa:' + p, 1]);
+  else if (t === 'go') { // клик с сайта в «Тонус»: место кнопки + уникальные люди (всего и после теста)
+    if (x) cmds.push(['HINCRBY', 'go:' + d, x, 1]);
+    if (v) { cmds.push(['PFADD', 'gu:' + d + ':all', v]); if (x === 'test') cmds.push(['PFADD', 'gu:' + d + ':test', v]); }
+  }
   else if (x) cmds.push(['HINCRBY', t + ':' + d, x, 1]);
   try { await redis(cmds); } catch (e) { console.error('ev', e && e.message); }
   return res.status(204).end();

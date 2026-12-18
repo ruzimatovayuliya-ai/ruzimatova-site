@@ -18,10 +18,10 @@ export default async function handler(req, res) {
     for (let i = n - 1; i >= 0; i--) days.push(day(Date.now() - i * 864e5));
   }
   const n = days.length;
-  const H = ['d', 'g', 'c', 'dv', 'src', 'sec', 'ex', 'art', 'vid', 'test'];
+  const H = ['d', 'g', 'c', 'dv', 'src', 'sec', 'ex', 'art', 'vid', 'test', 'go'];
   const cmds = [];
   for (const d of days) { for (const k of H) cmds.push(['HGETALL', k + ':' + d]); cmds.push(['PFCOUNT', 'u:' + d + ':site'], ['PFCOUNT', 'u:' + d + ':app']); }
-  cmds.push(['PFCOUNT', ...days.map(d => 'u:' + d + ':site')], ['PFCOUNT', ...days.map(d => 'u:' + d + ':app')], ['PFCOUNT', ...days.map(d => 'u:' + d + ':all')], ['PFCOUNT', ...days.map(d => 'pw:' + d)]);
+  cmds.push(['PFCOUNT', ...days.map(d => 'u:' + d + ':site')], ['PFCOUNT', ...days.map(d => 'u:' + d + ':app')], ['PFCOUNT', ...days.map(d => 'u:' + d + ':all')], ['PFCOUNT', ...days.map(d => 'pw:' + d)], ['PFCOUNT', ...days.map(d => 'gu:' + d + ':all')], ['PFCOUNT', ...days.map(d => 'gu:' + d + ':test')]);
   try {
     const r = await redis(cmds); let i = 0; const per = [], sum = {};
     for (const d of days) {
@@ -30,7 +30,7 @@ export default async function handler(req, res) {
       o.us = r[i++] || 0; o.ua = r[i++] || 0; per.push({ d, us: o.us, ua: o.ua, vs: o.d['view:site'] || 0, va: o.d['view:app'] || 0 });
       sum.d = sum.d || {}; for (const [a, v] of Object.entries(o.d)) sum.d[a] = (sum.d[a] || 0) + v;
     }
-    const uniq = { site: r[i++] || 0, app: r[i++] || 0, all: r[i++] || 0, pwa: r[i++] || 0 };
+    const uniq = { site: r[i++] || 0, app: r[i++] || 0, all: r[i++] || 0, pwa: r[i++] || 0, go: r[i++] || 0, goTest: r[i++] || 0 };
     return res.json({ ok: true, configured: true, days: n, per, sum, uniq });
   } catch (e) { console.error('stats', e && e.message); return res.status(500).json({ ok: false }); }
 }
