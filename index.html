@@ -456,6 +456,31 @@ a.badge:hover{box-shadow:0 14px 34px -10px #5E3FA366}
 .ol{flex:none;width:30px;height:30px;border-radius:10px;background:var(--rose-soft);color:#7A55B8;font-weight:800;font-size:13px;display:flex;align-items:center;justify-content:center;transition:background .2s,color .2s}
 .opt:hover .ol{background:var(--grad);color:#fff}
 @media (max-width:700px){.qwrap{grid-template-columns:1fr;min-height:0}.qside{flex-direction:row;align-items:center;gap:12px;padding:16px 20px}.qn{font-size:34px}.qn small{font-size:15px}.qdots{margin:0 0 0 auto}.qdots i{width:12px}.qanon,.qpet{display:none}.qlab{display:none}.qmain{padding:22px 20px}.qmain h3{font-size:19px}}
+.rside .qn{font-size:72px}.rdeg{font-weight:700;font-size:17px;position:relative}
+.rscale{display:flex;gap:6px;margin-top:12px;position:relative}.rscale i{width:30px;height:6px;border-radius:3px;background:#ffffff44}.rscale i.on{background:#fff;animation:rfill .5s var(--d) ease both}
+@keyframes rfill{from{transform:scaleX(0);transform-origin:left}to{transform:none}}
+.rmain h3{font-size:26px;margin:0}.rtxt{margin:6px 0 0;color:var(--muted);font-size:16px;line-height:1.45}
+.rnext{margin:22px 0 10px;font-size:13px;font-weight:700;color:#7A55B8}
+.rstep{position:relative;display:flex;align-items:center;gap:14px;text-decoration:none;color:#2E2538;border-radius:22px;padding:14px 16px 14px 14px;transition:transform .2s,box-shadow .2s}
+.rstep:hover{transform:translateY(-2px)}
+.rnum{position:absolute;left:-9px;top:-9px;width:24px;height:24px;border-radius:50%;background:#2E2538;color:#fff;font-size:12px;font-weight:800;display:flex;align-items:center;justify-content:center;box-shadow:0 0 0 3px #fff}
+.rt{display:flex;flex-direction:column;gap:2px;min-width:0;flex:1}.rt b{font-size:16px;line-height:1.25}.rt span{font-size:13.5px;line-height:1.35;color:#786C86}
+.rapp{background:var(--rose-soft);border:1.5px solid #E3D3F2;box-shadow:0 14px 30px -20px #8F6BDA}
+.ricon{flex:none;width:52px;height:52px;border-radius:14px;box-shadow:0 6px 14px -6px #8F6BDA}
+.rgo{flex:none;display:inline-flex;align-items:center;gap:6px;background:var(--grad);color:#fff;font-weight:700;font-size:15px;border-radius:999px;padding:11px 16px 11px 18px;box-shadow:0 10px 22px -10px #9B6FD0}
+.rgo svg{width:18px;height:18px;animation:rnudge 1.6s ease-in-out infinite}
+@keyframes rnudge{50%{transform:translateX(4px)}}
+.rwa{margin-top:16px;background:#25D366;color:#fff;box-shadow:0 14px 28px -14px #128C7E}
+.rwa .rt span{color:#ffffffe6}.rwa .rnum{background:#128C7E}
+.rwai{position:relative;flex:none;width:52px;height:52px;border-radius:50%;background:#ffffff26;display:flex;align-items:center;justify-content:center}
+.rwai svg{width:30px;height:30px}
+.rwai::after{content:"";position:absolute;inset:0;border-radius:50%;border:2px solid #fff;animation:rring 2s ease-out infinite}
+@keyframes rring{0%{transform:scale(1);opacity:.8}80%,100%{transform:scale(1.45);opacity:0}}
+.rwrap .mbr{display:none}
+.rfoot{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:18px;flex-wrap:wrap}.rfoot .back{margin:0}
+@media (max-width:700px){.rwrap .mbr{display:inline}.rside .qn{font-size:40px}.rdeg{font-size:15px}.rscale{margin:0 0 0 auto}.rscale i{width:18px}.rmain h3{font-size:21px}.rtxt{font-size:15px}.rnext{margin-top:18px}
+ .rapp{flex-wrap:wrap}.rapp .rgo{width:100%;justify-content:center;padding:13px}.rt b{font-size:15.5px}.ricon,.rwai{width:46px;height:46px}.rwai svg{width:27px;height:27px}}
+@media (prefers-reduced-motion:reduce){.rgo svg,.rwai::after,.rscale i.on{animation:none}}
 
 @media (min-width:821px){#trainer .phone{justify-self:end}.hero-photo.pop{justify-self:end}}
 
@@ -1165,9 +1190,9 @@ const Q=[
  {q:['Насколько это мешает жить?','Бұл өмірге қаншалықты кедергі?'],o:[[['Почти не мешает','Кедергі жоқ дерлік'],0],[['Неловко в близости','Жақындықта ыңғайсыз'],1],[['Отказываюсь от спорта и поездок','Спорт пен сапардан бас тартамын'],2],[['Сложно нормально ходить','Қалыпты жүру қиын'],3,1]]}
 ];
 const R={
- 1:{lvl:['Похоже на лёгкую степень','Жеңіл дәрежеге ұқсайды'],code:['лёгкая степень','жеңіл дәреже'],txt:['Мышцы только начали слабеть – чаще это ощущается как дискомфорт в близости или хлюпание. На этом этапе хорошо помогают упражнения. Начните с тренажёра и покажитесь врачу, чтобы подобрать план','Бұлшықет енді әлсірей бастады – көбіне жақындықтағы ыңғайсыздық немесе шылпыл ретінде сезіледі. Бұл кезеңде жаттығулар жақсы көмектеседі. Жаттықтырғыштан бастап, жоспар құру үшін дәрігерге көрініңіз']},
- 2:{lvl:['Похоже на среднюю степень','Орташа дәрежеге ұқсайды'],code:['средняя степень','орташа дәреже'],txt:['Моча появляется при кашле, чихании и нагрузке, может усилиться запах. Одних упражнений обычно уже мало – врач подскажет методы без разрезов: лазер, филлеры или другие','Зәр жөтелде, түшкіргенде және жүктемеде шығады, иіс күшеюі мүмкін. Тек жаттығу әдетте жеткіліксіз – дәрігер тіліксіз әдістерді ұсынады: лазер, филлер және т.б.']},
- 3:{lvl:['Похоже на выраженную степень','Айқын дәрежеге ұқсайды'],code:['выраженная степень','айқын дәреже'],txt:['Моча подтекает даже в покое, приходится носить урологические прокладки. Не откладывайте консультацию – это лечится, и врач подберёт метод именно вам','Зәр тыныштықта да тамады, урологиялық төсеніш тағуға тура келеді. Кеңесті кейінге қалдырмаңыз – бұл емделеді, дәрігер сізге лайық әдісті таңдайды']}
+ 1:{lvl:['лёгкая','жеңіл'],code:['лёгкая степень','жеңіл дәреже'],h:['Мышцы только <br class="mbr">начали слабеть','Бұлшықет енді <br class="mbr">әлсірей бастады'],txt:['Хорошая новость: сейчас отлично <br class="mbr">помогают упражнения, 5 минут в день','Жақсы жаңалық: қазір жаттығу жақсы <br class="mbr">көмектеседі, күніне 5 минут']},
+ 2:{lvl:['средняя','орташа'],code:['средняя степень','орташа дәреже'],h:['Мышцы заметно ослабли','Бұлшықет едәуір әлсіреген'],txt:['Это поправимо: упражнения помогут, <br class="mbr">а врач предложит лечение без разрезов','Бұл түзеледі: жаттығу көмектеседі, <br class="mbr">дәрігер тіліксіз емді ұсынады']},
+ 3:{lvl:['выраженная','айқын'],code:['выраженная степень','айқын дәреже'],h:['Мышцам нужна <br class="mbr">помощь врача','Бұлшықетке <br class="mbr">дәрігер көмегі керек'],txt:['Это лечится: упражнения поддержат, <br class="mbr">но консультацию лучше не откладывать','Бұл емделеді: жаттығу қолдайды, <br class="mbr">бірақ кеңесті кейінге қалдырмаңыз']}
 };
 let qi=0,score=0,hard=false;const box=document.getElementById('quiz');
 const L=a=>lang==='kz'?a[1]:a[0];
@@ -1184,8 +1209,16 @@ function renderRes(){
   const k=hard||score>=11?3:score>=5?2:1, r=R[k];
   ev('test','l'+k);
   const msg=T('Здравствуйте! Я с сайта, прошла тест: ','Сәлеметсіз бе! Мен сайттан, тесттен өттім: ')+L(r.code)+T('. Хочу консультацию','. Кеңес алғым келеді');
-  box.innerHTML='<div class="res"><span class="lvl">'+L(r.lvl)+'</span><h3>'+L(r.txt)+'</h3><div class="cta"><a class="btn main" href="/app/?from=test">'+T('Начать упражнения в тренажёре','Жаттықтырғышта бастау')+'</a><a class="btn" target="_blank" rel="noopener" href="'+waLink(msg)+'">'+T('Спросить врача в WhatsApp','Дәрігерден WhatsApp-та сұрау')+'</a></div><p class="note">'+(k===3?T('При такой степени упражнения дополняют лечение, но не заменяют осмотр – лучше показаться врачу. ','Мұндай дәрежеде жаттығу емді толықтырады, бірақ тексеруді алмастырмайды – дәрігерге көріну жақсы. '):k===2?T('Упражнения – хорошее начало, пока вы решаете насчёт консультации. ','Кеңес туралы шешкенше жаттығу – жақсы бастама. '):T('На этой стадии регулярные упражнения часто дают заметный результат. ','Бұл кезеңде тұрақты жаттығу жиі жақсы нәтиже береді. '))+T('Результат теста – не диагноз, точный ответ даст осмотр. Сообщение в WhatsApp уже заполнено – его увидит только врач','Тест нәтижесі – диагноз емес, нақты жауапты тексеру береді. WhatsApp хабарламасы дайын – оны тек дәрігер көреді')+'</p><button class="back" id="again">'+T('Пройти заново','Қайта өту')+'</button></div>';
-  document.getElementById('again').onclick=()=>{qi=0;score=0;hard=false;hist=[];renderQ()};
+  const pet='<svg class="qpet" viewBox="0 0 100 100" fill="none" stroke="#fff" stroke-width=".8"><path d="M50 18 C80 37.84 75.5 72.56 50 80 C24.5 72.56 20 37.84 50 18Z"/><path d="M50 24 C74 41.92 70.4 73.28 50 80 C29.6 73.28 26 41.92 50 24Z"/><path d="M50 30 C68 46 65.3 74 50 80 C34.7 74 32 46 50 30Z"/><path d="M50 36 C62 50.08 60.2 74.72 50 80 C39.8 74.72 38 50.08 50 36Z"/><path d="M50 42 C56 54.16 55.1 75.44 50 80 C44.9 75.44 44 54.16 50 42Z"/></svg>';
+  const arr='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
+  box.innerHTML='<div class="qwrap rwrap"><div class="qside rside">'+pet+'<span class="qlab">'+T('ваш результат','сіздің нәтиже')+'</span><span class="qn">'+k+'<small>/3</small></span><span class="rdeg">'+T('степень','дәреже')+' · '+L(r.lvl)+'</span><div class="rscale" aria-hidden="true">'+[1,2,3].map(i=>'<i class="'+(i<=k?'on':'')+'" style="--d:'+(i*.18)+'s"></i>').join('')+'</div><span class="qanon"><svg class="qlock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="9" rx="2.5"/><path d="M8.5 11V8a3.5 3.5 0 0 1 7 0v3"/></svg> '+T('видите только вы','тек сіз көресіз')+'</span></div>'
+   +'<div class="qmain rmain qin"><h3>'+L(r.h)+'</h3><p class="rtxt">'+L(r.txt)+'</p>'
+   +'<span class="rnext">'+T('Что делать дальше','Әрі қарай не істеу керек')+'</span>'
+   +'<a class="rstep rapp" href="/app/?from=test"><span class="rnum">1</span><img class="ricon" src="/media/icon-192.png" alt="" width="52" height="52"><span class="rt"><b>'+T('Бесплатный <br class="mbr">тренажёр «Тонус»','«Тонус» тегін <br class="mbr">жаттықтырғышы')+'</b><span>'+T('Упражнения от врача <br class="mbr">по 5 минут в день','Дәрігердің жаттығулары, <br class="mbr">күніне 5 минут')+'</span></span><span class="rgo">'+T('Открыть','Ашу')+arr+'</span></a>'
+   +'<a class="rstep rwa" target="_blank" rel="noopener" href="'+waLink(msg)+'"><span class="rnum">2</span><span class="rwai"><svg viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg></span><span class="rt"><b>'+T('Спросить врача <br class="mbr">в WhatsApp','Дәрігерге <br class="mbr">WhatsApp-та жазу')+'</b><span>'+T('Ответит лично врач, <br class="mbr">текст уже готов','Дәрігер өзі жауап береді, <br class="mbr">мәтін дайын')+'</span></span></a>'
+   +'<div class="rfoot"><span class="note">'+T('Тест – не диагноз, точно скажет осмотр','Тест – диагноз емес, нақтысын тексеру айтады')+'</span><button class="back" id="again">'+T('Пройти заново','Қайта өту')+'</button></div></div></div>';
+  document.getElementById('again').onclick=()=>{qi=0;score=0;hard=false;hist=[];renderQ();if(window.fabUp)fabUp()};
+  if(window.fabUp)fabUp();
   typo(box);
 }
 
@@ -1790,8 +1823,8 @@ let start='ru';try{start=localStorage.getItem('lang')||'ru'}catch(e){}
 setLang(start);
 
 /* плавающая кнопка тренажёра на телефоне */
-(function(){const fab=document.getElementById('fab'),hero=document.querySelector('.herosec'),tr=document.getElementById('trainer');if(!fab||!('IntersectionObserver' in window))return;let h=true,t=false;const up=()=>fab.classList.toggle('on',!h&&!t);
-new IntersectionObserver(e=>{h=e[0].isIntersecting;up()}).observe(hero);new IntersectionObserver(e=>{t=e[0].isIntersecting;up()}).observe(tr)})();
+(function(){const fab=document.getElementById('fab'),hero=document.querySelector('.herosec'),tr=document.getElementById('trainer');if(!fab||!('IntersectionObserver' in window))return;let h=true,t=false,q=false;const qz=document.getElementById('quiz');const up=window.fabUp=()=>fab.classList.toggle('on',!h&&!t&&!(q&&qz&&qz.querySelector('.rwrap')));
+new IntersectionObserver(e=>{h=e[0].isIntersecting;up()}).observe(hero);new IntersectionObserver(e=>{t=e[0].isIntersecting;up()}).observe(tr);if(qz)new IntersectionObserver(e=>{q=e[0].isIntersecting;up()}).observe(qz)})();
 
 /* демо-анимация мокапа: листает экраны, пока человек не нажмёт сам */
 (function(){const ph=document.querySelector('#trainer .phone');if(!ph||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
